@@ -32,7 +32,7 @@
 - **Modül düzeni (Klasik UMD betik kalıbı — tarayıcıda `<script src>` ile doğrudan `file://` üzerinden, testlerde Node.js `require` ile çalışır; global'e yalnız tek ad ekler: `KlinikDemo`, `KlinikRepository`, `KlinikRules`):**
   - `src/demo-data.js`: Sabitler (`STORAGE_KEY`, `PATIENTS`, `DOCTORS`, `DATES`, `TIMES`, `STATUS_LABELS`, `ROLE_LABELS`, `INITIAL_STATE`), `createSeedData`, kopyalama ve şema doğrulama (`validateAppointment`, `validateData`).
   - `src/repository.js`: `createRepository({ storage, initialData })` — dışa aktarılan işlemler: `findById`, `list`, `snapshot`, `update`, `add`, `reset`, `flush`, `storageStatus`; yazma dönüşleri `{ applied, persistent }` biçimindedir. Yetki/rol kararı vermez ve DOM kullanmaz; bellek güncellemesi ile kalıcı yazma sonucunu ayırır (`H4-R04`).
-  - `src/rules.js`: İptal, oluşturma, tamamlama iş kuralları (`canCancel`, `BR-01`, `DK-K01–DK-K07` kuralları) — DOM ve `localStorage` bağımlılığı yoktur.
+  - `src/rules.js`: İptal, oluşturma, tamamlama iş kuralları (`canCancel` *(güncelleme: uygulamada gerçek işlev adı `cancelEligibility` / `cancel` olarak yazıldı — bkz. `02-sozlesme.md`, `04-is-kurallari.md`)*, `BR-01`, `DK-K01–DK-K07` kuralları) — DOM ve `localStorage` bağımlılığı yoktur.
   - Arayüz bağlantısı (`index.html` / UI): `window.confirm`, ekran yenileme (`render*`) ve bildirim (`notify`) akışını `rules.js` ve `repository.js` üzerinden çalıştırır.
 - **Doğrulama kapsamı (henüz yürütülmedi):**
   - `H4-DK-01` karar tablosundaki 7 satırın (`DK-K01–DK-K07`, `DK-K05` `Tamamlandı` ve `DK-K06` `İptal edildi` ayrı) yalıtılmış başlangıç verileriyle gerçek yürütümü ve kanıt kaydı (`Yürütülmedi`).
