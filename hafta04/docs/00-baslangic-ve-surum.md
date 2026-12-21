@@ -13,7 +13,7 @@ Yardım beyanı: Claude (yapay zekâ asistanı) yardımıyla hazırlandı; Ramaz
 | Uygulama | Proje kökündeki `index.html` (317 satır, `9b28116` commit'inde son değişti; H4'te değiştirilmedi) |
 | H4 çalışma günü | 21.12.2026, yaklaşık 16:34–17:59 (Türkiye saati) |
 | Başlangıç yedeği | Ayrı ZIP alınmadı. Yedek, GitHub'daki `f64c82d` commit'idir; commit değişmez ve dal silinse de adreslenebilir. |
-| H5'e devredilen sürüm | `main` `1581b1e` (PR #31 birleştirmesi, 21.12.2026 17:58) |
+| H5'e devredilen sürüm | H4 PR'larının son birleştirmesi `main` `1581b1e` (PR #31, 21.12.2026 17:58); bu belge PR #32 ile eklendikten sonra H5 dalı `main` `4b40375` sürümünden (21.12.2026 18:09) açılmıştır. |
 
 ## 2. H4 PR'ları ve kaynak dallar
 
