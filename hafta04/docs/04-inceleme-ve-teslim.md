@@ -46,7 +46,7 @@ Yardım beyanı: Claude (yapay zekâ asistanı) yardımıyla hazırlandı; Ramaz
 - 5. hafta uygulaması (A–I görevleri) ve `DK-K01–DK-K07` satırlarının yürütümü yapılmamıştır. Kartta bu satırların gerçek sonucu "Yürütülmedi" olarak durmaktadır.
 - Gerçekleşen süre ve emek ölçülmemiştir; planda "Ölçülmedi" yazılıdır.
 - 5. haftanın gerçek oturum tarihi ve görev takvimi henüz belirlenmemiştir. Plandaki 195 dk penceresi varsayımdır.
-- Başlangıç kaydı belgesi (`00`) bu PR kümesinde yer almamaktadır. Başlangıç sürümü her belgenin başlığında `f64c82d` olarak yazılıdır.
+- Başlangıç kaydı belgesi (`00`) bu PR kümesinde yer almıyordu. Sonradan PR #32 ile `main`'e eklenmiştir (`4b40375`, 21.12.2026 18:09); Metin onaylamıştır. Başlangıç sürümü her belgenin başlığında `f64c82d` olarak yazılıdır.
 - NFR-01–03 ölçümleri 3. haftadan beri yapılmamıştır; "Ölçülmedi" olarak kalmıştır.
 - Öğretmenin kontrol tarihi öğrenilmemiştir.
 
@@ -63,6 +63,8 @@ Yardım beyanı: Claude (yapay zekâ asistanı) yardımıyla hazırlandı; Ramaz
 ## 6. Beşinci haftaya geçiş
 
 H5, `main` üzerindeki `be6a2c9` sürümünden başlayacaktır. Katmanlı yapı (`H4-MK-01`) ve plan (`H4-P1`) bu sürümde belgelenmiştir; uygulama henüz yoktur.
+
+Güncelleme (21.12.2026): H5 dalı fiilen `main` `4b40375` sürümünden (PR #32 birleştirmesi) açılmıştır; `be6a2c9` ve `1581b1e` öncesi ara sürümlerdir. H5, PR #35 ile `main`'e birleşmiştir (`64c9e5a`, 19:27).
 
 Hazırlayan: Ramazan Berat Koç  
 İnceleyen: Metin Efe Uğur — inceleme tarihi ve geri bildirim: [PR'da yazılacak]
