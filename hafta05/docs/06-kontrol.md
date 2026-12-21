@@ -106,6 +106,7 @@ ok 8 - H5-S08 | Onaydan önce uygun olan kayıt işlem anında yeniden denetleni
 ## 5. Açık işler ve sınırlar
 
 - Komutlar Ramazan'ın kendi bilgisayarında henüz çalıştırılmadı. Çalıştırılınca burada ayrı satır olarak tarih, saat ve Node sürümü eklenecektir.
+- **Metin Efe Uğur'un bilgisayarında taze klon doğrulaması (21.12.2026 19:02, Türkiye saati):** `feat/h5-moduler-uygulama` (`2785faf`) temiz dizine klonlandı; Windows (`Microsoft Windows NT 10.0.26300.0`) ve Node `v24.19.0` üzerinde `node --test tests/h5-smoke.test.cjs` **8/8 geçti, 0 başarısız** (`83.04 ms`), `node --test tests/h5-dk.test.cjs` **7/7 geçti, 0 başarısız** (`80.44 ms`).
 - Sekiz test, rehberdeki dersin örnek kataloğuna göre yazıldı; kapsam farkı yoktur. Test yapısı öğretmen örneğinden uyarlandı (`hafta05/docs/04-is-kurallari.md` bölüm 1).
 - Klavye (NFR-03), performans ve diğer ölçülmemiş NFR'ler bu haftada **ölçülmedi**.
 - Tarayıcıda Hasta dışı rollerin tüm akışları ve saklama hatası durumu elle denenmedi.
