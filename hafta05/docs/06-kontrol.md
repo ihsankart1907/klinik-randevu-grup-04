@@ -101,7 +101,13 @@ ok 8 - H5-S08 | Onaydan önce uygun olan kayıt işlem anında yeniden denetleni
 ## 4. Ek kontroller (H5 komutunun parçası değildir)
 
 - `node --test tests/h5-dk.test.cjs`: H4 karar tablosunun yedi satırı (DK-K01–K07) koda eşlendi; 7 test, 7 geçti, 0 başarısız (aynı sürüm, aynı gün ve saat). Bunlar H4 kartındaki "Yürütülmedi" durumunu değiştirmez; kart satırları ayrı bir kanıt güncellemesiyle işlenecektir.
-- Tarayıcı kontrolü (tek betikli deneme, Google Chrome, `file://` ile `index.html`): vazgeçmede `R001` Bekliyor kaldı; onayda İptal edildi oldu; sayfa yenilenince İptal edildi kaldı; Resepsiyon rolünde iptal düğmesi görünmedi; konsolda hata çıkmadı. Bu bir bütün senaryo kapsamı değildir; yalnız bu dört adımı kapsar.
+- Tarayıcı kontrolü (otomatik betik; Google Chrome, `file://` ile `index.html`, `main` `7fd5374`, 21.12.2026 yaklaşık 20:15 Türkiye saati; Claude'un çalışma alanında çalıştırıldı, elle yapılmadı). Önceki `f35328e` denemesi dört adımı kapsıyordu; bu deneme diğer rolleri, sıfırlamayı ve saklama hatasını da kapsar:
+  - Hasta: vazgeçmede `R001` Bekliyor kaldı, onayda İptal edildi oldu, yenilemede İptal edildi kaldı; Kaan yalnız kendi kayıtlarını (`R002`, `R004`) gördü.
+  - Resepsiyon: dört kayıt göründü, iptal ve tamamlama düğmesi yoktu (0); günlük toplam bekleyen/tamamlanan/iptal/toplam 2/1/1/4 idi.
+  - Doktor: iptal düğmesi yoktu, kayıt oluşturma devre dışıydı; `R001` Tamamlandı yapılınca toplam 1/2/1/4 oldu ve saat Kapalı kaldı (iptal edilmiş `R004`'ün saati Uygun idi).
+  - Sıfırlama: onaydan sonra başlangıç verileri yüklendi ve rol Hasta'ya döndü.
+  - Saklama hatası (`setItem` hata fırlatacak biçimde): açılışta "Yalnız bu oturumun belleği" etiketi ve uyarı göründü; iptal bellekte uygulandı ve bildirimde kalıcı kayıt uyarısı yer aldı; sayfa yenilenince kayıt Bekliyor durumuna döndü (beklenen davranış).
+  - Konsolda hata çıkmadı. Klavye erişimi (NFR-03) bu denemede ölçülmedi.
 
 ## 5. Açık işler ve sınırlar
 
@@ -109,4 +115,4 @@ ok 8 - H5-S08 | Onaydan önce uygun olan kayıt işlem anında yeniden denetleni
 - **Metin Efe Uğur'un bilgisayarında taze klon doğrulaması (21.12.2026 19:02, Türkiye saati):** `feat/h5-moduler-uygulama` (`2785faf`) temiz dizine klonlandı; Windows (`Microsoft Windows NT 10.0.26300.0`) ve Node `v24.19.0` üzerinde `node --test tests/h5-smoke.test.cjs` **8/8 geçti, 0 başarısız** (`83.04 ms`), `node --test tests/h5-dk.test.cjs` **7/7 geçti, 0 başarısız** (`80.44 ms`).
 - Sekiz test, rehberdeki dersin örnek kataloğuna göre yazıldı; kapsam farkı yoktur. Test yapısı öğretmen örneğinden uyarlandı (`hafta05/docs/04-is-kurallari.md` bölüm 1).
 - Klavye (NFR-03), performans ve diğer ölçülmemiş NFR'ler bu haftada **ölçülmedi**.
-- Tarayıcıda Hasta dışı rollerin tüm akışları ve saklama hatası durumu elle denenmedi.
+- Hasta dışı rollerin akışları ve saklama hatası durumu otomatik betikle denendi (bölüm 4); bir kişi tarafından elle denenmedi.
