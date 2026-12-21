@@ -1,0 +1,111 @@
+# 5. hafta — Sekiz ilk kontrolün çalıştırılması (H5-S01–S08)
+
+Sürüm 0.1 · Hazırlayan: Ramazan Berat Koç · İnceleyen: İhsan Kart
+
+Yardım beyanı: Claude (yapay zekâ asistanı) yardımıyla hazırlandı; Ramazan okudu ve onayladı.
+
+## 1. Çalıştırma kaydı
+
+| Alan | Kayıt |
+|---|---|
+| Çalıştıran | Komutlar, Ramazan Berat Koç adına Claude'un Linux çalışma alanında çalıştırıldı. Ramazan'ın kendi bilgisayarında tekrar çalıştırması açık iştir (bölüm 5). |
+| Tarih ve saat | 21.12.2026 18:57 (Türkiye saati) |
+| Uygulama commit'i | `f35328e` (`feat/h5-moduler-uygulama`, PR #34 birleştirmesi; `index.html`, `src/ui.js`, `src/demo-data.js`, `src/repository.js`, `src/rules.js` birlikte) |
+| Test commit'i | `f35328e` üzerindeki test dosyaları; `tests/helpers.cjs`, `tests/h5-smoke.test.cjs`, `tests/h5-dk.test.cjs` 21.12.2026'da `65f1008`, `773ba0c`, `9133c87` ile eklendi, sonra değişmedi |
+| Node sürümü | `v22.23.5` |
+| Komut (proje kökünde) | `node --test tests/h5-smoke.test.cjs` |
+| Kaynak | Depo, dal `feat/h5-moduler-uygulama` baştan klonlanarak çalıştırıldı (derinlik 5, temiz dizin) |
+| Planlanan / yürütülen | 8 / 8 |
+| Geçen / başarısız | 8 / 0 |
+| Engelli / çalıştırılmadı | 0 / 0 |
+| Çıktı | Aşağıda ham çıktı olarak verildi (CI veya dış bağlantı yoktur) |
+
+## 2. Beklenen ve gerçek sonuç
+
+| Test | Beklenen davranış | Gerçek sonuç |
+|---|---|---|
+| H5-S01 | Onaylı iptalde kayıt silinmez, durum `cancelled` olur, kayıt sayısı ve `nextId` aynı kalır | Geçti |
+| H5-S02 | `findById` ve `list` sonucunu değiştirmek depoyu değiştirmez; kayıt sayısı 7 kalır | Geçti |
+| H5-S03 | Dolu doktor/tarih/saat için `book` `OCCUPIED` döner, depo değişmez (BR-01) | Geçti |
+| H5-S04 | İptal, aynı saate yeni kayıt (`R008`) ve tamamlama aynı veriyi kullanır, birbirinin sonucunu kaybetmez | Geçti |
+| H5-S05 | Hasta yalnız `R001`, `R003`'ü görür, toplam yok; Resepsiyon toplamı 2/1/1/4 | Geçti |
+| H5-S06 | Saklama hatasında iptal bellekte uygulanır, `persistent` false olarak raporlanır | Geçti |
+| H5-S07 | Resepsiyon iptal isteği `ROLE` ile reddedilir, `update` çağrılmaz, veri değişmez | Geçti |
+| H5-S08 | İlk uygunluktan sonra tamamlanmış kayıt iptalde `STATUS` ile reddedilir, ek `update` yok | Geçti |
+
+Bu çalıştırmada başarısız test çıkmadı; bu nedenle düzeltme commit'i ve yeniden çalıştırma yoktur. Önceki iki ön deneme (yalnız `rules.js` ile Metin'in `repository.js` dosyaları, ardından UMD'ye çevrilmiş sürüm) kayıt sayılmaz ve bu tabloya girmez.
+
+## 3. Ham çıktı
+
+```
+TAP version 13
+# Subtest: H5-S01 | Onaylı iptal kaydı silmez, nextId korunur
+ok 1 - H5-S01 | Onaylı iptal kaydı silmez, nextId korunur
+  ---
+  duration_ms: 1.947035
+  type: 'test'
+  ...
+# Subtest: H5-S02 | Yalnız kopyayı değiştirmek depoyu değiştirmez
+ok 2 - H5-S02 | Yalnız kopyayı değiştirmek depoyu değiştirmez
+  ---
+  duration_ms: 0.231402
+  type: 'test'
+  ...
+# Subtest: H5-S03 | BR-01 dolu saate ikinci kayıt açtırmaz
+ok 3 - H5-S03 | BR-01 dolu saate ikinci kayıt açtırmaz
+  ---
+  duration_ms: 2.784469
+  type: 'test'
+  ...
+# Subtest: H5-S04 | İptal, yeniden oluşturma ve tamamlama aynı veriyi kullanır
+ok 4 - H5-S04 | İptal, yeniden oluşturma ve tamamlama aynı veriyi kullanır
+  ---
+  duration_ms: 0.737212
+  type: 'test'
+  ...
+# Subtest: H5-S05 | Hasta filtresi ve günlük toplamların kapsamı korunur
+ok 5 - H5-S05 | Hasta filtresi ve günlük toplamların kapsamı korunur
+  ---
+  duration_ms: 14.928793
+  type: 'test'
+  ...
+# Subtest: H5-S06 | Yazma başarısızsa değişiklik bellekte, kalıcılık false
+ok 6 - H5-S06 | Yazma başarısızsa değişiklik bellekte, kalıcılık false
+  ---
+  duration_ms: 0.304123
+  type: 'test'
+  ...
+# Subtest: H5-S07 | Resepsiyon iptal isteğinde güncelleme yapılmaz
+ok 7 - H5-S07 | Resepsiyon iptal isteğinde güncelleme yapılmaz
+  ---
+  duration_ms: 0.302049
+  type: 'test'
+  ...
+# Subtest: H5-S08 | Onaydan önce uygun olan kayıt işlem anında yeniden denetlenir
+ok 8 - H5-S08 | Onaydan önce uygun olan kayıt işlem anında yeniden denetlenir
+  ---
+  duration_ms: 0.214414
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.095152
+```
+
+## 4. Ek kontroller (H5 komutunun parçası değildir)
+
+- `node --test tests/h5-dk.test.cjs`: H4 karar tablosunun yedi satırı (DK-K01–K07) koda eşlendi; 7 test, 7 geçti, 0 başarısız (aynı sürüm, aynı gün ve saat). Bunlar H4 kartındaki "Yürütülmedi" durumunu değiştirmez; kart satırları ayrı bir kanıt güncellemesiyle işlenecektir.
+- Tarayıcı kontrolü (tek betikli deneme, Google Chrome, `file://` ile `index.html`): vazgeçmede `R001` Bekliyor kaldı; onayda İptal edildi oldu; sayfa yenilenince İptal edildi kaldı; Resepsiyon rolünde iptal düğmesi görünmedi; konsolda hata çıkmadı. Bu bir bütün senaryo kapsamı değildir; yalnız bu dört adımı kapsar.
+
+## 5. Açık işler ve sınırlar
+
+- Komutlar Ramazan'ın kendi bilgisayarında henüz çalıştırılmadı. Çalıştırılınca burada ayrı satır olarak tarih, saat ve Node sürümü eklenecektir.
+- Sekiz test, rehberdeki dersin örnek kataloğuna göre yazıldı; kapsam farkı yoktur. Test yapısı öğretmen örneğinden uyarlandı (`hafta05/docs/04-is-kurallari.md` bölüm 1).
+- Klavye (NFR-03), performans ve diğer ölçülmemiş NFR'ler bu haftada **ölçülmedi**.
+- Tarayıcıda Hasta dışı rollerin tüm akışları ve saklama hatası durumu elle denenmedi.
