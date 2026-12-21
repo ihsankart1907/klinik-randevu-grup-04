@@ -2,7 +2,7 @@
 
 Ekip: Grup 04 — İhsan Kart, Metin Efe Uğur, Ramazan Berat Koç  
 Tarih: 21.12.2026  
-Sürüm: 0.1 (taslak; 5. bölüm Metin'in planı bekliyor)  
+Sürüm: 0.2 (5. bölüm Metin'in H4-P1 planına [PR #29] göre dolduruldu)  
 Sorumlu: Ramazan Berat Koç · İnceleyen: Metin Efe Uğur  
 Başlangıç sürümü: `main` — f64c82d (3. hafta kapanışı, PR #27 birleşmesi)  
 Yardım beyanı: Claude (yapay zekâ asistanı) yardımıyla hazırlandı; Ramazan okudu ve onayladı.
@@ -50,13 +50,13 @@ Altı satır reddi, bir satır izin verilen iptali gösterir. Tamamlandı (DK-K0
 
 ## 5. Süre ve plana etkisi
 
-Bu bölüm, Metin'in P0 ve P1 planı hazır olunca doldurulacaktır. Karar tablosu ve kanıt hazırlığının eklediği işin süresi ve emeği, ilk planı değiştirmeden güncel plana yazılır.
+Bu bölüm Metin'in H4-P1 planına (PR #29, `hafta04/docs/03-is-plani-ve-riskler.md`) dayanır. Plan PR #29 birleşene kadar taslaktır; sayılar değişirse bu bölüm güncellenir. Karar tablosu ve kanıt hazırlığının eklediği işin süresi ve emeği, ilk planı değiştirmeden güncel plana yazılır.
 
 | Alan | Kayıt |
 |---|---|
 | Eklenen iş | Karar tablosunu hazırlama ve satırları kurallara bağlama; yalıtılmış başlangıç verisi; satır bazında yürütüm ve kanıt |
-| Etkilenen işler | [Metin'in planı hazır olunca yazılacak] |
-| Süre ve emek farkı | [Metin'in planı hazır olunca yazılacak] |
+| Etkilenen işler | C (kural eşlemesi ve yalıtılmış başlangıç verisi): 30 dk → 60 dk. F (yedi satırın yürütümü ve kanıt kaydı): 30 dk → 45 dk. |
+| Süre ve emek farkı | Görev süreleri toplamı +45 dk (225 → 270 dk). Net takvim süresi +30 dk (165 → 195 dk); kritik yol B'den C'ye geçer. Toplam emek +1,00 kişi-saat (6,25 → 7,25). Gerçekleşen süre ve emek: Ölçülmedi. |
 
 ## 6. Ramazan'ın kendi açıklaması
 
