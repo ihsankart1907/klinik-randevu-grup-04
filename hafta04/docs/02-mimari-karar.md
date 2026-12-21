@@ -4,7 +4,7 @@ Ekip: Grup 04 — İhsan Kart, Metin Efe Uğur, Ramazan Berat Koç
 Tarih: 21.12.2026  
 Sürüm: 0.2 (Grup 04 `H4-P0`/`H4-P1` ve `H4-DK-01` ile uyumlu; PR incelemesi bekleniyor)  
 Sorumlu: İhsan Kart · İnceleyen: Ramazan Berat Koç  
-Başlangıç sürümü: `main` — f64c82d (3. hafta kapanışı; `index.html` `c5b5b8d`, SHA-256 `53e076a7c6cbb67d9ef2491158d1b04b53b2a65f61a9d6dc5ddbc0f2e6b8f07c`)  
+Başlangıç sürümü: `main` — f64c82d (3. hafta kapanışı; `index.html` son değişiklik commit'i `9b28116`, blob `9ffaf37`, SHA-256 `53e076a7c6cbb67d9ef2491158d1b04b53b2a65f61a9d6dc5ddbc0f2e6b8f07c`)  
 İlgili belgeler: `03-is-plani-ve-riskler.md` (`H4-P1`) · `../kartlar/01-karar-tablosu-ve-kanit.md` (`H4-DK-01`)  
 İlgili diyagram: `../diyagramlar/01-mevcut-ve-onerilen-mimari.drawio` · `../diyagramlar/01-mevcut-ve-onerilen-mimari.png`  
 Yardım beyanı: Yapay zekâ asistanı yardımıyla taslak olarak hazırlandı; İhsan okudu, kendi sözleriyle onayladı.
