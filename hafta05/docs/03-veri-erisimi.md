@@ -19,6 +19,7 @@ Yardım beyanı: yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve
    - `initialData` yoksa `localStorage` kaydı okunur; geçersiz JSON veya şema hatasında başlangıçtaki sentetik verilere (`createSeedData()`) dönülür ve `storageStatus().loadMessage` alanına bilgi mesajı yazılır.
 3. **Bellek değişikliği ile kalıcılık sonucunun ayrılması (`H4-R04`):**
    - `storage: null` ise veya `setItem` çağrısı hata fırlatırsa geçerli `update` / `add` / `reset` değişikliği oturum belleğinde uygulanır (`applied: true`), ancak kalıcılık sonucu `persistent: false` olarak döner ve `storageStatus().mode` değeri `'memory'` olur (`H5-S06`).
+   - Bir yazma hatasından sonra `storageAvailable` bayrağı `false` kalır; sonraki `update` / `add` / `reset` çağrıları, `flush()` çağrılıp başarılı olana kadar `storage.setItem` yazımını yeniden denemez.
    - `flush()` mevcut bellek durumunu `storage`'a yazmayı dener ve gerçek `{ applied: true, persistent }` sonucunu döndürür.
 4. **Veri bütünlüğü sınırları:**
    - `update`: Kayıt yoksa yeni kayıt oluşturmaz (`applied: false, reason: 'not-found'`); şema veya etkin saat çakışması oluşuyorsa iç durum değişmez.
