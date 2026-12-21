@@ -29,7 +29,7 @@
   - Mevcut yerel saklama anahtarı (`STORAGE_KEY = 'ygs-klinik-randevu-demo-v1'`), `schema: 1`, `nextId: 8` ve `R001–R007` sentetik kayıtları.
   - `FR-01–FR-06`, `BR-01` (çakışmayan saat / iptalde saat açılması), `ALT-01` (onay penceresinden vazgeçme), `H3-01–H3-03` (iptal açıklaması, onay metni, vazgeçme bildirimi).
   - Sunucu veya gerçek kimlik doğrulama eklenmez; uygulama yine tek tarayıcıda çalışır.
-- **Modül düzeni (`ES Modules` — tarayıcıda yerel HTTP sunucusuyla, testlerde Node.js ile çalıştırılır):**
+- **Modül düzeni (Klasik UMD betik kalıbı — tarayıcıda `<script src>` ile doğrudan `file://` üzerinden, testlerde Node.js `require` ile çalışır; global'e yalnız tek ad ekler: `KlinikDemo`, `KlinikRepository`, `KlinikRules`):**
   - `src/demo-data.js`: Sabitler (`STORAGE_KEY`, `PATIENTS`, `DOCTORS`, `DATES`, `TIMES`, `STATUS_LABELS`, `ROLE_LABELS`, `INITIAL_STATE`), `createSeedData`, kopyalama ve şema doğrulama (`validateAppointment`, `validateData`).
   - `src/repository.js`: `createRepository({ storage, initialData })` — dışa aktarılan işlemler: `findById`, `list`, `snapshot`, `update`, `add`, `reset`, `flush`, `storageStatus`; yazma dönüşleri `{ applied, persistent }` biçimindedir. Yetki/rol kararı vermez ve DOM kullanmaz; bellek güncellemesi ile kalıcı yazma sonucunu ayırır (`H4-R04`).
   - `src/rules.js`: İptal, oluşturma, tamamlama iş kuralları (`canCancel`, `BR-01`, `DK-K01–DK-K07` kuralları) — DOM ve `localStorage` bağımlılığı yoktur.
