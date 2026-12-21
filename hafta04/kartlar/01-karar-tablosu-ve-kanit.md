@@ -2,7 +2,7 @@
 
 Ekip: Grup 04 — İhsan Kart, Metin Efe Uğur, Ramazan Berat Koç  
 Tarih: 21.12.2026  
-Sürüm: 0.2 (5. bölüm Metin'in H4-P1 planına [PR #29] göre dolduruldu)  
+Sürüm: 0.3 (5. bölüm Metin'in H4-P1 planına [PR #29, birleşti] göre dolduruldu)  
 Sorumlu: Ramazan Berat Koç · İnceleyen: Metin Efe Uğur  
 Başlangıç sürümü: `main` — f64c82d (3. hafta kapanışı, PR #27 birleşmesi)  
 Yardım beyanı: Claude (yapay zekâ asistanı) yardımıyla hazırlandı; Ramazan okudu ve onayladı.
@@ -50,7 +50,7 @@ Altı satır reddi, bir satır izin verilen iptali gösterir. Tamamlandı (DK-K0
 
 ## 5. Süre ve plana etkisi
 
-Bu bölüm Metin'in H4-P1 planına (PR #29, `hafta04/docs/03-is-plani-ve-riskler.md`) dayanır. Plan PR #29 birleşene kadar taslaktır; sayılar değişirse bu bölüm güncellenir. Karar tablosu ve kanıt hazırlığının eklediği işin süresi ve emeği, ilk planı değiştirmeden güncel plana yazılır.
+Bu bölüm Metin'in H4-P1 planına (PR #29, `hafta04/docs/03-is-plani-ve-riskler.md`) dayanır. Plan PR #29 21.12.2026'da `main`'e birleşmiştir. Planın 195 dk'lık penceresi 5. hafta uygulaması için varsayımdır; gerçek oturum belli olunca plan değişirse bu bölüm güncellenir. Karar tablosu ve kanıt hazırlığının eklediği işin süresi ve emeği, ilk planı değiştirmeden güncel plana yazılır.
 
 | Alan | Kayıt |
 |---|---|
