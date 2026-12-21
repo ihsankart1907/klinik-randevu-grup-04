@@ -1,0 +1,150 @@
+<mxfile host="app.diagrams.net" modified="2026-12-21T14:07:00.000Z" agent="diagrams.net" version="24.0.0" type="device">
+  <diagram id="MevcutVeOnerilenMimari" name="Mevcut ve Onerilen Mimari">
+    <mxGraphModel dx="1360" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="780" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title & Subtitle -->
+        <mxCell id="title" value="Mimari Karşılaştırma Diyagramı — Klinik Randevu (M-07 · H4-MK-01 · Grup 04)" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="1320" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Mevcut tek dosyalı prototip (index.html, main f64c82d) ile önerilen H4-MK-01 Üç Katmanlı Yapının ayrı görünümü" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#4b5563;" vertex="1" parent="1">
+          <mxGeometry x="20" y="42" width="1320" height="22" as="geometry"/>
+        </mxCell>
+
+        <!-- LEFT CONTAINER: MEVCUT KOD -->
+        <mxCell id="left_container" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#fff8eb;strokeColor=#b45309;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="30" y="80" width="560" height="610" as="geometry"/>
+        </mxCell>
+        <mxCell id="left_banner" value="MEVCUT KOD — Bugün Çalışan Tek Dosya (index.html)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b45309;strokeColor=#92400e;fontColor=#ffffff;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="95" width="520" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- Left User -->
+        <mxCell id="left_user" value="&lt;b&gt;Tarayıcı Kullanıcısı (Simülasyon Rolü)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#4b5563&quot;&gt;Hasta / Resepsiyon / Doktor · Gerçek kimlik doğrulama yok&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#92400e;strokeWidth=1.5;fontSize=12;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="100" y="148" width="420" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow Left User -> Monolith -->
+        <mxCell id="e_left_user" value="" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeColor=#92400e;strokeWidth=1.5;" edge="1" parent="1" source="left_user" target="left_monolith">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Monolith Box -->
+        <mxCell id="left_monolith" value="&lt;b&gt;index.html (317 satır — Tek Dosya / Tek &amp;lt;script&amp;gt; IIFE)&lt;/b&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=8;fillColor=#ffffff;strokeColor=#d97706;strokeWidth=2;fontSize=13;fontColor=#92400e;" vertex="1" parent="1">
+          <mxGeometry x="55" y="226" width="510" height="328" as="geometry"/>
+        </mxCell>
+
+        <!-- Monolith Inner 1: UI -->
+        <mxCell id="left_ui" value="&lt;b&gt;Arayüz (HTML + CSS + DOM)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#374151&quot;&gt;B1 Saatler · B2 Liste · B3 Toplamlar · #cancel-rules&lt;br&gt;render*(), notify(), addEventListener, window.confirm&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=1.5;fontSize=12;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="80" y="268" width="460" height="66" as="geometry"/>
+        </mxCell>
+
+        <!-- Monolith Inner 2: Business Rules -->
+        <mxCell id="left_biz" value="&lt;b&gt;İş Kuralları + Rol Kontrolleri (Arayüze Doğrudan Bağlı)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#374151&quot;&gt;canBook(), canCancel(), canComplete(), occupiedAt() (BR-01)&lt;br&gt;bookAppointment(), cancelAppointment(), completeAppointment()&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fde68a;strokeColor=#b45309;strokeWidth=1.5;fontSize=12;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="80" y="358" width="460" height="68" as="geometry"/>
+        </mxCell>
+
+        <!-- Monolith Inner 3: Storage Helpers -->
+        <mxCell id="left_store_fn" value="&lt;b&gt;Veri Saklama + Doğrulama (İstemci İçi)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#374151&quot;&gt;seedData(), validateData(), loadData(), saveData()&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=1.5;fontSize=12;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="80" y="450" width="460" height="58" as="geometry"/>
+        </mxCell>
+
+        <!-- Monolith Coupling Note -->
+        <mxCell id="left_note" value="Tüm sorumluluklar aynı dosyada sıkı bağlı (birim test ve paralel çalışma sınırı)" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontStyle=2;fontColor=#92400e;" vertex="1" parent="1">
+          <mxGeometry x="75" y="520" width="470" height="24" as="geometry"/>
+        </mxCell>
+
+        <!-- Inner Left Edges -->
+        <mxCell id="e_left_1" value="" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeColor=#b45309;strokeWidth=1.5;" edge="1" parent="1" source="left_ui" target="left_biz">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_left_2" value="" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeColor=#b45309;strokeWidth=1.5;" edge="1" parent="1" source="left_biz" target="left_store_fn">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Left Storage Cylinder -->
+        <mxCell id="left_db" value="&lt;b&gt;Tarayıcı localStorage / Oturum Belleği&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#4b5563&quot;&gt;STORAGE_KEY · schema: 1 · Tek tarayıcı · Ortak DB yok&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#ffffff;strokeColor=#b45309;strokeWidth=1.5;fontSize=12;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="115" y="588" width="390" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Arrow Monolith -> localStorage -->
+        <mxCell id="e_left_db" value="" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeColor=#92400e;strokeWidth=1.5;" edge="1" parent="1" source="left_monolith" target="left_db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- CENTER SEPARATOR & TRANSITION -->
+        <mxCell id="center_line" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#9ca3af;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="85" as="sourcePoint"/>
+            <mxPoint x="660" y="685" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="center_badge" value="&lt;b&gt;H4-MK-01 Geçiş&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#374151&quot;&gt;5. hafta (A–I) ➔&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3f4f6;strokeColor=#6b7280;strokeWidth=1.5;fontSize=12;fontColor=#111827;" vertex="1" parent="1">
+          <mxGeometry x="598" y="355" width="124" height="58" as="geometry"/>
+        </mxCell>
+
+        <!-- RIGHT CONTAINER: ÖNERİLEN YAPI -->
+        <mxCell id="right_container" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#eef8f3;strokeColor=#0f766e;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="730" y="80" width="600" height="610" as="geometry"/>
+        </mxCell>
+        <mxCell id="right_banner" value="ÖNERİLEN YAPI — H4-MK-01 Üç Katmanlı Mimari (Henüz Kodlanmadı)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f766e;strokeColor=#115e59;fontColor=#ffffff;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="750" y="95" width="560" height="36" as="geometry"/>
+        </mxCell>
+
+        <!-- Right User -->
+        <mxCell id="right_user" value="&lt;b&gt;Kullanıcı / Tarayıcı İstemcisi&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#4b5563&quot;&gt;Hasta · Resepsiyon · Doktor (FR-01–FR-06, ALT-01)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0f766e;strokeWidth=1.5;fontSize=12;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="815" y="148" width="430" height="48" as="geometry"/>
+        </mxCell>
+
+        <!-- Layer 01: Arayüz -->
+        <mxCell id="r_ui" value="&lt;b&gt;01 — Arayüz Katmanı (UI / Görünüm · Görev D)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#374151&quot;&gt;B1 Saatler · B2 Liste · B3 Toplamlar · Onay/vazgeçme (window.confirm) · Bildirim (notify)&lt;br&gt;İş kuralı ve depolama içermez; yalnızca kural sonucuna göre ekranı günceller&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0d9488;strokeWidth=1.5;fontSize=12;fontColor=#1f2937;" vertex="1" parent="1">
+          <mxGeometry x="760" y="226" width="540" height="72" as="geometry"/>
+        </mxCell>
+
+        <!-- Layer 02: İş Kuralları -->
+        <mxCell id="r_rules" value="&lt;b&gt;02 — İş Kuralları Katmanı (Domain / Kurallar · Görev C)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#064e3b&quot;&gt;canCancel · BR-01 tekillik · Durum geçişleri (Bekliyor → İptal edildi / Tamamlandı)&lt;br&gt;DK-K01–DK-K07 karar tablosu koşulları (DOM ve window.confirm&apos;den bağımsız)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#047857;strokeWidth=2;fontSize=12;fontColor=#064e3b;" vertex="1" parent="1">
+          <mxGeometry x="760" y="340" width="540" height="80" as="geometry"/>
+        </mxCell>
+
+        <!-- Layer 03: Randevu Deposu -->
+        <mxCell id="r_repo" value="&lt;b&gt;03 — Randevu Deposu (Repository · Görev B)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#1e3a8a&quot;&gt;Ortak sözleşme: findById(id), list(), update(id, patch) · validateData (schema: 1)&lt;br&gt;Kalıcılık sonucunu persisted bayrağıyla üst katmana bildirir&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0369a1;strokeWidth=2;fontSize=12;fontColor=#0c4a6e;" vertex="1" parent="1">
+          <mxGeometry x="760" y="462" width="540" height="76" as="geometry"/>
+        </mxCell>
+
+        <!-- Storage Adapter 1: localStorage / Memory Test -->
+        <mxCell id="r_db_local" value="&lt;b&gt;localStorage / Bellek Test Deposu&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#374151&quot;&gt;5. hafta (STORAGE_KEY, schema: 1 · DK-K01–K07)&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#f0fdf4;strokeColor=#15803d;strokeWidth=1.5;fontSize=12;fontColor=#14532d;" vertex="1" parent="1">
+          <mxGeometry x="760" y="584" width="255" height="84" as="geometry"/>
+        </mxCell>
+
+        <!-- Storage Adapter 2: Future Shared DB / MVC -->
+        <mxCell id="r_db_shared" value="&lt;b&gt;Ortak Veritabanı / MVC Hedefi&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#1e3a8a&quot;&gt;S-04 onaylanınca (sonraki aşama)&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;dashed=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=12;fontColor=#1e3a8a;" vertex="1" parent="1">
+          <mxGeometry x="1045" y="584" width="255" height="84" as="geometry"/>
+        </mxCell>
+
+        <!-- Right Arrows with Contract Labels -->
+        <mxCell id="e_r1" value="" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeColor=#0f766e;strokeWidth=1.5;" edge="1" parent="1" source="right_user" target="r_ui">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_r2" value=" { ok, reason, persisted } " style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeColor=#0f766e;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#0f766e;labelBackgroundColor=#eef8f3;" edge="1" parent="1" source="r_ui" target="r_rules">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_r3" value=" findById / list / update " style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeColor=#0369a1;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#0369a1;labelBackgroundColor=#eef8f3;" edge="1" parent="1" source="r_rules" target="r_repo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_r4" value="" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;strokeColor=#15803d;strokeWidth=1.5;" edge="1" parent="1" source="r_repo" target="r_db_local">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_r5" value="" style="endArrow=block;endFill=1;dashed=1;html=1;strokeColor=#1d4ed8;strokeWidth=1.5;" edge="1" parent="1" source="r_repo" target="r_db_shared">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Footer Legend -->
+        <mxCell id="footer" value="&lt;b&gt;Ayrım Notu:&lt;/b&gt; Sol taraf bugün çalışan mevcut prototipi (&lt;i&gt;index.html&lt;/i&gt;, main f64c82d), sağ taraf ise 5. hafta için önerilen &lt;b&gt;H4-MK-01&lt;/b&gt; üç katmanlı yapıyı gösterir (kök index.html 4. haftada değişmedi).&lt;br&gt;Kesikli çizgili ortak veritabanı kutusu S-04 paydaş kararına bağlıdır. Yeni rol yetkisi (S-02) ve NFR-01–03 ölçümleri bu diyagramın kapsamı dışındadır." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;spacingRight=14;fillColor=#f8fafc;strokeColor=#cbd5e1;strokeWidth=1;fontSize=11;fontColor=#334155;" vertex="1" parent="1">
+          <mxGeometry x="30" y="706" width="1300" height="56" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
