@@ -42,9 +42,9 @@ Yardım beyanı: yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve
 
 - **NFR-01–NFR-03** (klavye, erişilebilirlik, performans): Bu haftada **Ölçülmedi**.
 - **Gerçekleşen kişi-saat emeği:** Dakika bazında ayrı kayıt tutulmadı (**Ölçülmedi**; ortak çalışma penceresi `21.12.2026 18:10–19:45` arasında yürütüldü).
-- **`06-kontrol.md` §5:** Ramazan'ın kendi bilgisayarındaki tekrar çalıştırma satırı henüz açık.
+- **`06-kontrol.md` §5:** Ramazan'ın kendi bilgisayarındaki tekrar çalıştırma tamamlandı (`06-kontrol.md` §5, `21.12.2026 ~20:06`, `7fd5374`, `8/8` ve `7/7`; [PR #39](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/pull/39), birleşme `695b3db`, `20:11`).
 - **H4 karar kartı (`hafta04/kartlar/01-karar-tablosu-ve-kanit.md`):** H4 dondurulmuş kartındaki satırlar hâlâ `"Yürütülmedi"` olarak korunuyor; H5 test sonuçları `hafta05/docs/06-kontrol.md` §4'tedir.
-- **Issue `#33`:** Kapanış PR'ı birleşip onaylandıktan sonra kapatılacaktır.
+- **Issue `#33`:** H5 PR'ları (`#35` `64c9e5a`, `#38` `7fd5374`, `#39` `695b3db`) `main`'e birleşti; Issue `#33` kapatıldı.
 - **`S-01–S-04`** açık soruları henüz karara bağlanmamıştır.
 
 ## 5. Kişisel açıklamalar
