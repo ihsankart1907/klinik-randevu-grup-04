@@ -6,10 +6,10 @@
 - **Tarih:** 21.12.2026
 - **Başlangıç sürümü:** `main` `f64c82d` (3. hafta son birleşmesi)
 - **Çalışma dalı:** `docs/h4-plan`
-- **Gerçek ortak çalışma penceresi:** `21.12.2026`, `16:45–20:00` (kişi başı **3 saat 15 dakika = 195 dk**; 3 kişi toplam tavan emek **9,75 kişi-saat**)
+- **Referans ortak çalışma penceresi (varsayım):** 3 üyenin birlikte müsait olduğu **3 saat 15 dakikalık (`195 dk`, örn. `16:45–20:00` tek ortak oturum)** penceresi, **5. hafta uygulaması için referans kapasite varsayımı** olarak alınmıştır (kişi başı `3,25 sa`; 3 kişi toplam tavan emek `9,75 kişi-saat`). Bugünkü `21.12.2026 16:45–20:00` oturumu yalnızca 4. hafta tasarım/plan belgeleri içindir.
 - **Yardım beyanı:** yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve onayladı.
 
-> **Kapsam ve ölçüm durumu notu:** Bu belge 4. hafta planlamasını içerir. Kök `index.html` bu haftada değiştirilmez; `A–I` uygulama ve test görevleri henüz yürütülmemiştir. Gerçekleşen süre, gerçekleşen emek ve karar tablosu test sonuçları ölçülmediği için **`Ölçülmedi`** / **`Yürütülmedi`** olarak bırakılmıştır.
+> **Kapsam ve ölçüm durumu notu:** Bu belge 4. hafta planlamasını içerir. Kök `index.html` 4. haftada değiştirilmez; **`A–I` kod yazımı ve test görevleri 5. haftada uygulanacaktır** (henüz yürütülmemiştir). Aşağıdaki `16:45–20:00` saat aralıkları 5. haftadaki 3 saat 15 dakikalık tek ortak oturum için **varsayım** zaman dağılımıdır. Gerçekleşen süre, gerçekleşen emek ve karar tablosu test sonuçları ölçülmediği için **`Ölçülmedi`** / **`Yürütülmedi`** olarak bırakılmıştır.
 
 ---
 
@@ -34,7 +34,7 @@
 1. **Gerçek ekip yapısı, prototip kapsamı ve çalışma penceresi netleşti:**
    - Grup 04 dört değil **3 kişidir** (Ramazan Berat Koç, Metin Efe Uğur, İhsan Kart). `U4` adlı ayrı bir 4. üye bulunmadığından `G` bağımsız inceleme adımı **çapraz inceleme** olarak düzenlendi (hiçbir üye kendi yazdığı `B/C/D` katmanını incelemez).
    - Süreler dersin örnek `8→9 saat` rakamları kopyalanmadan, ~300 satırlık tek dosyalı `index.html` prototipimiz için **gerçek tahminlerimizle** (15 dk katları / dakika cinsinden) yeniden tahmin edildi.
-   - Üç üyenin ortak gerçek çalışma penceresi **`21.12.2026, 16:45–20:00` (`195 dk = 3 saat 15 dakika`)** olarak sabitlendi.
+   - Üç üyenin bugün (`21.12.2026`) belirlenen **`16:45–20:00` (`195 dk = 3 saat 15 dakika`)** ortak müsaitliği, **5. hafta uygulama oturumu için referans pencere varsayımı** olarak alındı (kod yazımı 4. haftada değil, 5. haftada yapılacaktır).
 2. **Değişiklik kartı eklendi — `H4-DK-01` (PR `#28`, Ramazan):**
    - İlgili kart: [hafta04/kartlar/01-karar-tablosu-ve-kanit.md](../kartlar/01-karar-tablosu-ve-kanit.md) (PR `#28`, Metin tarafından incelenip onaylandı; 7 satırın tamamı henüz `Yürütülmedi` durumundadır).
    - Eklenen kapsam: `DK-K01–DK-K07` (7 satırlık iptal karar tablosu, `DK-K05` `Tamamlandı` ile `DK-K06` `İptal edildi` ayrımı) için kural eşlemesi, her satıra yalıtılmış sentetik başlangıç verisi hazırlanması ve 5. haftada satır bazında yürütüm + kanıt kaydı.
@@ -47,7 +47,7 @@
 
 ## 3. Güncel İş Planı — `H4-P1` (Grup 04 Gerçek 3 Kişilik Plan)
 
-- **Süre birimi:** Dakika (`dk`) ve saat (`sa`). `t = 0` → `21.12.2026 16:45`, `t = 195 dk` → `21.12.2026 20:00`.
+- **Süre birimi ve varsayım:** Dakika (`dk`) ve saat (`sa`). `A–I` görevleri **5. hafta uygulaması** içindir; `t = 0` → örnek ortak oturum başlangıcı `16:45`, `t = 195 dk` → `20:00` (`21.12.2026`'daki 3 saat 15 dakikalık ortak müsaitlik, 5. hafta için referans pencere varsayımı olarak kullanılmıştır).
 - **Takvim süresi ile emek ayrımı:** Takvim süresi (net geçen süre), bağımlılıklar ve paralel çalışma altında başlangıçtan bitişe geçen duvar saati süresidir; emek (`kişi-saat`), her görevde çalışan kişi sayısı ile görev süresinin çarpımlarının toplamıdır.
 
 | İş ID | Somut Görev / Çıktı | Öncül | Sorumlu(lar) | Kişi | `DK` Öncesi Taban | `H4-DK-01` Etkisi | `H4-P1` Süre | `H4-P1` Emek | Gerçekleşen |
@@ -98,9 +98,9 @@ flowchart TD
 
 ### 3.2. `H4-P1` Erken / Geç Zamanlar (`ES`, `EF`, `LS`, `LF`) ve Bolluk Tablosu
 
-*(Tüm değerler `t = 0 → 16:45` başlangıcına göre dakika cinsindendir. `Bolluk = LS - ES = LF - EF`.)*
+*(Tüm değerler 5. hafta tek ortak oturum varsayımı olan `t = 0 → 16:45` başlangıcına göre dakika cinsindendir. `Bolluk = LS - ES = LF - EF`.)*
 
-| İş ID | Süre (`dk`) | `ES` (`EBa`) | `EF` (`EBi`) | `LS` (`GBa`) | `LF` (`GBi`) | Bolluk (`dk`) | Erken Saat Aralığı (`21.12.2026`) | Kritik mi? |
+| İş ID | Süre (`dk`) | `ES` (`EBa`) | `EF` (`EBi`) | `LS` (`GBa`) | `LF` (`GBi`) | Bolluk (`dk`) | Erken Saat Aralığı (5. hafta varsayımı) | Kritik mi? |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | **A** | 15 | 0 | 15 | 0 | 15 | **0** | `16:45–17:00` | **Evet** |
 | **B** | 45 | 15 | 60 | 30 | 75 | **15** | `17:00–17:45` | Hayır |
@@ -116,7 +116,7 @@ flowchart TD
 
 ### 3.3. Takvim Süresi, Emek ve Kişi Çakışması Kontrolü (`H4-P1`)
 
-| Üye | Atanan Görevler | Aktif Tahmini Emek | Müsaitlik Penceresi (`21.12.2026`) | Çakışma Kontrolü | Gerçekleşen Emek |
+| Üye | Atanan Görevler | Aktif Tahmini Emek | Referans Oturum Penceresi (5. hafta varsayımı) | Çakışma Kontrolü | Gerçekleşen Emek |
 |---|---|---:|---|---|---|
 | **Ramazan Berat Koç (`beratkoc33`)** | A, C, E, G, H, I | **2,50 kişi-saat** (`150 dk`) | `16:45–20:00` (`3,25 sa`) | Yok (`F` sırasında boş) | Ölçülmedi |
 | **Metin Efe Uğur (`metinefeugur7-wq`)** | D, E, F, G, I | **2,00 kişi-saat** (`120 dk`) | `16:45–20:00` (`3,25 sa`) | Yok (`A`, `H` ve `D` sonrası bollukta boş) | Ölçülmedi |
@@ -148,7 +148,7 @@ flowchart TD
 
 | Risk Kodu | Risk Tanımı | İşe / Bitişe Etkisi | Önlem | Sorumlu | İzlenecek İşaret |
 |---|---|---|---|---|---|
-| **H4-R01** | Ortak çalışma penceresinin bugün `20:00`'de bitmesi ve `H4-P1` sonunda **`0 dk` takvim tamponu** kalması | Kritik yoldaki (`A→C→E→F→G→H→I`) herhangi bir 15 dk gecikme teslimi `20:00` sonrasına sarkıtır. | `17:00`'de `C` gecikmeden başlatılır; `18:00` birleştirme kapısında sarkma görülürse kalite/inceleme kısılmadan `H–I` sonraki oturuma ayrılır. | Metin Efe Uğur + Ramazan Berat Koç | `18:00` itibarıyla `C` tamamlanmamışsa veya `F` `19:00`'ı aşarsa. |
+| **H4-R01** | 5. hafta referans ortak oturum penceresinin (`16:45–20:00`, `195 dk` varsayımı) `H4-P1` sonunda **`0 dk` takvim tamponu** bırakması | Kritik yoldaki (`A→C→E→F→G→H→I`) herhangi bir 15 dk gecikme 5. hafta uygulamasını tek oturum sınırının (`20:00`) dışına taşırır. | `17:00`'de `C` gecikmeden başlatılır; `18:00` birleştirme kapısında sarkma görülürse kalite/inceleme kısılmadan `H–I` ikinci oturuma ayrılır. | Metin Efe Uğur + Ramazan Berat Koç | `18:00` itibarıyla `C` tamamlanmamışsa veya `F` `19:00`'ı aşarsa. |
 | **H4-R02** | 5. hafta kod uygulama ve `DK-K01–DK-K07` testlerinin henüz yürütülmemiş olması | Gerçek yürütümde çıkacak beklenmedik bulgular `F` (`45 dk`) ve `H` (`30 dk`) süre tahminlerini aşabilir. | Her karar satırı için bağımsız başlangıç verisi `C`'de hazırlanır; ölçüm yapılana kadar sonuçlar `Ölçülmedi`/`Yürütülmedi` bırakılır. | Metin Efe Uğur + İhsan Kart | `DK-K05` (`Tamamlandı`) veya `DK-K06` (`İptal edildi`) satırlarında beklenmedik durum/sayaç sapması çıkması. |
 | **H4-R03** | 3 kişilik ekipte kod yazmayan ayrı bir 4. üye (`U4`) bulunmaması | Bir üyenin kendi yazdığı katmanı incelemesi bağımsız inceleme kuralını ihlal eder. | `G` adımında çapraz inceleme uygulanır (hiçbir üye kendi yazdığı `B/C/D` katmanını incelemez); GitHub PR incelemelerinde yazar-inceleyen ayrımı korunur. | Tüm ekip (Ramazan, Metin, İhsan) | PR veya `G` kaydında aynı kişinin hem yazar hem onaylayan olarak yer alması. |
 | **H4-R04** | `A` sözleşmesi netleşmeden `B/C/D` paralel çalışmasına geçilmesi ve `localStorage` kalıcılık sınırı | `E` birleştirme adımında alan adı uyuşmazlığı çıkar veya gizli modda yazma hatası başarı gibi görünür. | `16:45–17:00` aralığında `{ ok, reason, persisted }` sözleşmesi yazılı sabitlenir; mevcut `STORAGE_KEY` ve `schema: 1` yapısı korunur. | İhsan Kart + Ramazan Berat Koç | `E` birleştirmesinde farklı alan adları veya `localStorage` kapalıyken yanlış kalıcı kayıt bildirimi. |
