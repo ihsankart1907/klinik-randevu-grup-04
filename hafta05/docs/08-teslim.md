@@ -36,7 +36,7 @@ Yardım beyanı: yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve
   - `f35328e` (Linux, Node `v22.23.5`, 21.12.2026 18:57): **8/8 geçti, 0 başarısız** (`95.10 ms`).
   - `2785faf` (Metin Windows taze klon, Node `v24.19.0`, 21.12.2026 19:02): **8/8 geçti, 0 başarısız** (`83.04 ms`).
 - **Karar tablosu testleri (`node --test tests/h5-dk.test.cjs`, DK-K01–DK-K07):** Her iki ortamda **7/7 geçti, 0 başarısız** (Windows'ta `80.44 ms`).
-- **Doğrudan `file://` tarayıcı açılışı:** `index.html` yerel HTTP sunucusu olmadan açıldı; Edge headless (Metin) ve Chrome (Ramazan/İhsan) ile `R001` başlangıç durumu, vazgeçme (`confirm=false`), iptal (`confirm=true`), saat açılması ve yenileme kalıcılığı doğrulandı.
+- **Doğrudan `file://` tarayıcı açılışı:** `index.html` yerel HTTP sunucusu olmadan açıldı; **Chrome (Claude çalışma alanında, Ramazan adına, 4 adım)**, **Edge headless (Metin)** ve **Playwright Chromium (İhsan — PR `#34` kaydı)** ile `R001` başlangıç durumu, vazgeçme (`confirm=false`), iptal (`confirm=true`), saat açılması ve yenileme kalıcılığı doğrulandı.
 
 ## 4. Açık kalanlar ve ölçülmeyenler
 
