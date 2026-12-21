@@ -32,6 +32,6 @@ Yardım beyanı: Claude (yapay zekâ asistanı) yardımıyla hazırlandı; Ramaz
 ## 4. Sınırlar
 
 - `rules.js` DOM, `window.confirm` ve `localStorage` kullanmaz; veriye yalnız `repository` arayüzüyle (`findById`, `list`, `update`, `add`, `reset`, `flush`, `storageStatus`) erişir.
-- Kurallar, Metin'in `repository.js` dosyasındaki adlara ve dönüş biçimine (`{applied, persistent}`) bağlıdır. `rules.js`, Metin'in dosyalarıyla aynı biçimde ES modülüdür (`import`/`export`); testler Node üzerinden `.cjs` dosyalarından yüklenir.
+- Kurallar, Metin'in `repository.js` dosyasındaki adlara ve dönüş biçimine (`{applied, persistent}`) bağlıdır. `rules.js`, Metin'in dosyalarıyla aynı klasik UMD kalıbındadır (`KlinikRules`): Node'da `require`, tarayıcıda `<script src>` ile yüklenir ve `file://` ile açılan `index.html` ile uyumludur. İlk sürüm ES modülüydü; 21.12.2026 18:35'te (`280f4f9`) UMD'ye çevrildi.
 - Metin'in `46e0c10` sürümündeki dosyalarla yapılan ön deneme bu belgede sonuç olarak sayılmaz; kayıtlı çalıştırma `06-kontrol.md` içindedir.
 - Bu belge test sonucu içermez.
