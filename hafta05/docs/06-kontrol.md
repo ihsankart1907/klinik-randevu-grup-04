@@ -8,7 +8,7 @@ Yardım beyanı: Claude (yapay zekâ asistanı) yardımıyla hazırlandı; Ramaz
 
 | Alan | Kayıt |
 |---|---|
-| Çalıştıran | Komutlar, Ramazan Berat Koç adına Claude'un Linux çalışma alanında çalıştırıldı. Ramazan'ın kendi bilgisayarında tekrar çalıştırması açık iştir (bölüm 5). |
+| Çalıştıran | Komutlar, Ramazan Berat Koç adına Claude'un Linux çalışma alanında çalıştırıldı. Ramazan'ın kendi bilgisayarındaki tekrar çalıştırma kaydı bölüm 5'tedir. |
 | Tarih ve saat | 21.12.2026 18:57 (Türkiye saati) |
 | Uygulama commit'i | `f35328e` (`feat/h5-moduler-uygulama`, PR #34 birleştirmesi; `index.html`, `src/ui.js`, `src/demo-data.js`, `src/repository.js`, `src/rules.js` birlikte) |
 | Test commit'i | `f35328e` üzerindeki test dosyaları; `tests/helpers.cjs`, `tests/h5-smoke.test.cjs`, `tests/h5-dk.test.cjs` 21.12.2026'da `65f1008`, `773ba0c`, `9133c87` ile eklendi, sonra değişmedi |
@@ -105,7 +105,7 @@ ok 8 - H5-S08 | Onaydan önce uygun olan kayıt işlem anında yeniden denetleni
 
 ## 5. Açık işler ve sınırlar
 
-- Komutlar Ramazan'ın kendi bilgisayarında henüz çalıştırılmadı. Çalıştırılınca burada ayrı satır olarak tarih, saat ve Node sürümü eklenecektir.
+- **Ramazan'ın bilgisayarında tekrar çalıştırma (21.12.2026 20:02, Türkiye saati):** `main` `0317695` temiz dizine klonlandı ve komutlar Ramazan'ın MacBook'unda çalışan Linux sanal makinesinde (`aarch64`, Node `v22.24.0`) Claude tarafından çalıştırıldı; macOS Terminal'inden çalıştırılmadı. `node --test tests/h5-smoke.test.cjs` **8/8 geçti, 0 başarısız**; `node --test tests/h5-dk.test.cjs` **7/7 geçti, 0 başarısız**.
 - **Metin Efe Uğur'un bilgisayarında taze klon doğrulaması (21.12.2026 19:02, Türkiye saati):** `feat/h5-moduler-uygulama` (`2785faf`) temiz dizine klonlandı; Windows (`Microsoft Windows NT 10.0.26300.0`) ve Node `v24.19.0` üzerinde `node --test tests/h5-smoke.test.cjs` **8/8 geçti, 0 başarısız** (`83.04 ms`), `node --test tests/h5-dk.test.cjs` **7/7 geçti, 0 başarısız** (`80.44 ms`).
 - Sekiz test, rehberdeki dersin örnek kataloğuna göre yazıldı; kapsam farkı yoktur. Test yapısı öğretmen örneğinden uyarlandı (`hafta05/docs/04-is-kurallari.md` bölüm 1).
 - Klavye (NFR-03), performans ve diğer ölçülmemiş NFR'ler bu haftada **ölçülmedi**.
