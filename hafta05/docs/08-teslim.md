@@ -47,8 +47,16 @@ Yardım beyanı: yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve
 - **Issue `#33`:** Kapanış PR'ı birleşip onaylandıktan sonra kapatılacaktır.
 - **`S-01–S-04`** açık soruları henüz karara bağlanmamıştır.
 
-## 5. Kişisel açıklama — Metin Efe Uğur (`metinefeugur7-wq`)
+## 5. Kişisel açıklamalar
+
+### Kişisel açıklama — Metin Efe Uğur (metinefeugur7-wq)
 
 5. haftada `main` `4b40375` üzerinden `#33` numaralı Issue'yu açıp `feat/h5-moduler-uygulama` dalını oluşturdum; `01-baslangic.md`, `02-sozlesme.md`, `03-veri-erisimi.md`, `src/demo-data.js` ve `src/repository.js` dosyalarını hazırladım. Depo katmanında özellikle savunmacı kopyalamaya (`findById`/`list`/`snapshot` kopya döndürür) ve bellek değişikliği ile kalıcılık sonucunun ayrılmasına (`{ applied, persistent }`) dikkat ettim.
 
 Bu haftada benim için en somut teknik ders modül biçimi seçimi oldu: `demo-data.js` ve `repository.js`'i başta ES modülü olarak yazmıştım; ancak `index.html`'in doğrudan `file://` ile çift tıklayarak açılabilmesi için Ramazan'la konuşup tüm katmanları klasik UMD kalıbına (`KlinikDemo`, `KlinikRepository`, `KlinikRules`) çevirdik. Ayrıca İhsan'ın `src/ui.js` + `index.html` (PR `#34`) ve `05-arayuz.md` (PR `#36`) değişiklikleriyle Ramazan'ın H4 kayıt düzeltmesini (PR `#37`) inceleyip onayladım, dalı kendi Windows bilgisayarıma temiz klonlayıp 8 duman ve 7 karar tablosu testini bizzat çalıştırdım (`15/15` geçti) ve sonucu `06-kontrol.md` §5'e ekledim. Bir sonraki çalışmada modül yükleme yöntemini (tarayıcı `file://` vs. HTTP sunucusu) ilk kodu yazmadan önce sözleşmede baştan sabitleyeceğim.
+
+### Kişisel açıklama — Ramazan Berat Koç (beratkoc33)
+
+Bu hafta İş Kuralları katmanını (src/rules.js) ve sekiz ilk kontrolü (tests/h5-smoke.test.cjs, H5-S01–S08) hazırladım. Kural dosyasını öğretmen örneğinden uyarlayarak yazdım; iptal uygunluğu sırayla kayıt, rol, sahiplik ve durum kontrolleriyle denetleniyor ve onaydan sonra yeniden denetleniyor. Bu uyarlamayı 04-is-kurallari.md belgesinde açıkça belirttim. Sekiz testi çalıştırdım; sonuç 8/8 geçti, başarısız test çıkmadı. Kaydı 06-kontrol.md belgesine ham çıktıyla işledim (f35328e, 21.12.2026 18:57, Node v22.23.5). İncelemem olarak Metin'in repository.js, demo-data.js, 02-sozlesme.md ve 03-veri-erisimi.md dosyalarını sözleşmeyle karşılaştırdım. İhsan'ın src/ui.js ve index.html dosyalarını (PR #34) birleştirme sonrasında inceledim; engelleyici bulgu çıkmadı. Kendi dosyalarımı İhsan inceledi. Klavye erişimi (NFR-03) ve performans ölçülmedi; kod, belge ve testler yapay zekâ asistanı yardımıyla hazırlandı.
+
+Yardım beyanı: Claude (yapay zekâ asistanı) yardımıyla hazırlandı; Ramazan okudu ve onayladı.
