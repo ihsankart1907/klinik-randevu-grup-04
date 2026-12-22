@@ -4,7 +4,7 @@ Sürüm 0.1 · Tarih: 22.12.2026 (Türkiye saati) · Hazırlayan: Ramazan Berat 
 
 İş kartı: #42 · Dal: `test/h6-karar-tablosu` · Uygulama kodu: `main` `c100d1c` (dal ucu `c1cb0db` üzerinde `src/` değişmemiştir)
 
-Yardım beyanı: yapay zekâ asistanı (Claude) yardımıyla hazırlandı; Ramazan'ın okuması ve onayı beklenmektedir.
+Yardım beyanı: yapay zekâ asistanı (Claude) yardımıyla hazırlandı; Ramazan okudu ve onayladı.
 
 ## 1. Üç işlem aynı veriyi kullanıyor (I01)
 
