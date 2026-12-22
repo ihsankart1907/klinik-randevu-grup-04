@@ -78,4 +78,6 @@ Yardım beyanı: yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve
 
 ### Kişisel açıklama — Ramazan Berat Koç (`beratkoc33`)
 
-*[Ramazan tarafından eklenecek]*
+Bu hafta karar tablosu ve regresyon testleri (`tests/h6-decision.test.cjs`, `tests/h6-regression.test.cjs`) ile `02–04` belgeleri, yapay zekâ asistanı (Claude) tarafından benim adıma hazırlanmıştır. Testleri kendi Mac bilgisayarımda çalıştırdım; düzeltmeden önce 40 testin 38'i, düzeltmeden sonra 40'ı geçmiştir. Testler, iptal kuralının seçili doktoru ve tarihi denetlemediğini (`H6-B01`) ortaya çıkarmış ve bu hata İhsan tarafından düzeltilmiştir. PR `#43` ve `#44` incelemeleri Claude'un yardımıyla yapılmış ve benim onayımla birleştirilmiştir. `02–04` belgelerini okudum. `NFR-01–03` bu hafta ölçülmemiştir.
+
+Yardım beyanı: Yapay zekâ asistanı (Claude) yardımıyla hazırlandı; Ramazan okudu ve onayladı.
