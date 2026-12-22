@@ -58,9 +58,22 @@
         : 'Saatler seçili doktora aittir.';
   }
 
+  const DOCTOR_SLOT_HELP_TEXT =
+    '“Uygun” saat boştur. Doktor rolünde saat seçemez ve randevu açamazsınız.';
+
   function renderSlots(model) {
     $('slots-subtitle').textContent =
       demo.DOCTORS[state.doctorId] + ' · ' + demo.dateLabel(state.date) + ' · FR-01';
+    const doctorHelp = $('doctor-slot-help');
+    if (doctorHelp) {
+      doctorHelp.hidden = model.canBook;
+      doctorHelp.textContent = model.canBook ? '' : DOCTOR_SLOT_HELP_TEXT;
+    }
+    if (!model.canBook) {
+      $('slots').setAttribute('aria-describedby', 'doctor-slot-help');
+    } else {
+      $('slots').removeAttribute('aria-describedby');
+    }
     const fragment = document.createDocumentFragment();
 
     demo.TIMES.forEach(time => {
