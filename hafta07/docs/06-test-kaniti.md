@@ -50,8 +50,20 @@ Summary: 16/16 passed, 0 failed
 
 `H7-B01–B05` senaryolarının beşi de geçmiştir. Mevcut `11` tarayıcı senaryosu ile `40` Node testi korunmuştur. Bu yürütmede düzeltme gerektiren bir hata görülmemiştir. Denemeler otomatik tarayıcı ile yapılmıştır; elle yapılan bir kullanıcı denemesi veya ekran okuyucu denemesi yerine geçmez.
 
+## Metin'in bağımsız tekrarı (`H7-B03`, `T02` ve tam paket)
+
+- **Tarih / Saat:** `22.12.2026 ~15:46` (Türkiye saati, UTC+3)
+- **Sınanan sürüm (SHA):** `081ede8` (`081ede8418bac5a176286f15bf84a242e2666a6a`, `feat/h7-doktor-saat-aciklamasi`)
+- **Ortam:** Metin Efe Uğur'un Windows bilgisayarı (`Microsoft Windows NT 10.0.26300.0`), Node `v24.19.0`, Python `3.14.6`, Playwright + Microsoft Edge `159.0.4402.72` (headless), `file://.../index.html`
+- **Komutlar ve sonuçlar:**
+  - `node --test tests/*.test.cjs` → **40/40 geçti, 0 kaldı, 0 atlandı**.
+  - `python tests/browser_smoke.py --evidence-dir ...` → **16/16 geçti, 0 kaldı**, 0 konsol/sayfa hatası (9 PNG ekran görüntüsü + `summary.json` üretildi).
+  - **`H7-B03` (rol geçişi tekrarı):** Hasta rolünde `09:30` seçildi → Doktor rolüne geçilince `#doctor-slot-help` saat ızgarasının üstünde göründü → Hasta rolüne dönülünce açıklama gizlendi, eski seçim temizlendi ve onay düğmesi pasif kaldı (**Geçti**).
+  - **`T02` (iptalden vazgeçme tekrarı):** `R001` iptal onay penceresinde vazgeçildi → `R001` `Bekliyor` kaldı, `09:00` `Dolu` kaldı ve `info` vazgeçme bildirimi doğrulandı (**Geçti**).
+- **Yardım beyanı (Metin tekrar bölümü):** yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve onayladı.
+
 ## Açık kalanlar
 
 - GitHub Actions sonucu: `main` hedefli PR açıldığında kaydedilecektir (**Yürütülmedi**). Ekran görüntüleri bu koşunun çıktısından alınacaktır.
-- Metin'in `H7-B03` rol geçişleri ve `T02` tekrarı: **Yürütülmedi**.
+- Metin'in `H7-B03` rol geçişleri ve `T02` tekrarı: **Tamamlandı** (`22.12.2026 ~15:46 TR`, `081ede8`, Windows Edge `159.0.4402.72`, `16/16` tarayıcı + `40/40` Node geçti).
 - `NFR-01–03`: **Ölçülmedi**.
