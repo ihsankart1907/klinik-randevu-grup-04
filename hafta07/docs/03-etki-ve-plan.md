@@ -1,7 +1,7 @@
 # 7. Hafta — Etki Analizi, Uygulama Planı ve Riskler (`H7` / `H3-04`)
 
 - **Ekip:** Grup 04 — İhsan Kart (`ihsankart1907`), Metin Efe Uğur (`metinefeugur7-wq`), Ramazan Berat Koç (`beratkoc33`)
-- **Sürüm:** 0.1 (kabul koşulları bekleniyor; kod değişikliği henüz yapılmadı)
+- **Sürüm:** 0.2 (PR `#48` düzeltmeleri işlendi; `04-kabul-kosullari.md` (`fea6f16`) sonrası `index.html` ve `src/ui.js` uygulandı)
 - **Tarih:** `22.12.2026` (saatler Türkiye saatidir, UTC+3)
 - **Hazırlayan:** İhsan Kart (`ihsankart1907`) · **İnceleyen:** Metin Efe Uğur (`metinefeugur7-wq`) / Ramazan Berat Koç (`beratkoc33`)
 - **İlgili İş Kartı:** [#47](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/issues/47) (`H3-04`)
@@ -31,10 +31,10 @@ Metin Efe Uğur'un [Issue #47](https://github.com/metinefeugur7-wq/klinik-randev
 
 | Dosya / Bileşen | Planlanan Değişiklik | Etki Düzeyi |
 |---|---|---|
-| `index.html` | B1 (`Uygun saatler`) panelinde `.legend` ile `#slots` arasına (saat ızgarasının hemen üstüne) yalnızca Doktor rolünde görünür olacak bir açıklama öğesi (ör. `id="slots-role-note"`, başlangıçta `hidden`) ve mevcut tasarım diliyle uyumlu, dar ekranda taşmayan küçük CSS kuralı eklenecek. | Düşük (yalnız B1 görünümü) |
-| `src/ui.js` | `renderSlots(model)` içinde yeni açıklama öğesinin görünürlüğü ve metni doğrudan servisin `model.canBook` değerinden sürülecek (`hidden = model.canBook`). Arayüzde ayrı rol/yetki kuralı yazılmayacak; `service.view(state)` sözleşmesi korunacak. | Düşük (yalnız `renderSlots`) |
-| `tests/browser_smoke.py` | Mevcut 11 senaryo (`T01–T06`, `B07–B09`, `ALT02-A/B`) korunarak Ramazan'ın belirleyeceği H7 kabul koşullarına uygun yeni tarayıcı doğrulama senaryosu (Doktor rolünde açıklamanın `#slots` üstünde görünür olması, Hasta/Resepsiyon rollerinde gizli olması, saatlerin pasif kalması ve `390×844` taşma olmaması) eklenecek. | Düşük–Orta (ek senaryo) |
-| `hafta07/docs/*` | Başlangıç tespiti, kabul koşulları, etki-plan, inceleme ve kapanış kayıtları. | Belge |
+| `index.html` | B1 (`Uygun saatler`) panelinde `.legend` ile `#slots` arasına (saat ızgarasının hemen üstüne) yalnızca Doktor rolünde görünür olacak `id="doctor-slot-help"` açıklama öğesi (başlangıçta `hidden`) ve mevcut tasarım diliyle uyumlu, `390×844` dar ekranda taşmayan küçük CSS kuralı (`.slot-help`) eklenecek. Metin (`04-kabul-kosullari.md`): `“Uygun” saat boştur. Doktor rolünde saat seçemez ve randevu açamazsınız.` | Düşük (yalnız B1 görünümü) |
+| `src/ui.js` | `renderSlots(model)` içinde `#doctor-slot-help` öğesinin görünürlüğü ve metni doğrudan servisin `model.canBook` değerinden sürülecek (`hidden = model.canBook`, `canBook` doğruyken metin de temizlenecek; rol değişiminde eski metin kalmayacak). Arayüzde ayrı rol/yetki kuralı yazılmayacak; `service.view(state)` sözleşmesi korunacak. | Düşük (yalnız `renderSlots`) |
+| `tests/browser_smoke.py` | Mevcut 11 senaryo (`T01–T06`, `B07–B09`, `ALT02-A/B`) korunarak `hafta07/docs/04-kabul-kosullari.md` içindeki `H7-B01–B05` kabul koşullarına göre tarayıcı doğrulaması yürütülecek. | Düşük–Orta (ek senaryo) |
+| `hafta07/docs/*` | Başlangıç tespiti, kabul koşulları (`04-kabul-kosullari.md`), etki-plan (`03-etki-ve-plan.md`), inceleme ve kapanış kayıtları. | Belge |
 
 ### 2.2 Değişmeyecek Dosyalar ve Korunan Değişmezler (Kapsam Dışı)
 
@@ -49,15 +49,15 @@ Metin Efe Uğur'un [Issue #47](https://github.com/metinefeugur7-wq/klinik-randev
 
 ## 3. Uygulama Planı, Süre Tahmini ve İnceleme Zamanı
 
-> **Ön koşul kuralı:** İhsan kod değişikliğine (`index.html`, `src/ui.js`) **Ramazan kabul koşullarını eklemeden başlamayacaktır.**
+> **Ön koşul kuralı:** Kod değişikliğine (`index.html`, `src/ui.js`) Ramazan `hafta07/docs/04-kabul-kosullari.md` (`fea6f16`) dosyasını dala ekledikten sonra başlanmıştır.
 
 | Adım | İş Paketi ve Çıktı | Sorumlu | Bağımlılık | Uygulama Süresi (dk) | İnceleyen | İnceleme Zamanı (dk) | İnceleme Zamanlaması |
 |---|---|---|---|---:|---|---:|---|
 | **H7-1** | Başlangıç tespiti ve iş kartı (Issue `#47` / `01-baslangic.md`) | Metin Efe Uğur | `main` `157093f` | 15 | İhsan Kart | 10 | Issue `#47` açıldıktan hemen sonra *(tamamlandı)* |
-| **H7-2** | `feat/h7-doktor-saat-aciklamasi` dalı, tespit kontrolü ve `03-etki-ve-plan.md` | İhsan Kart | `H7-1` | 20 | Metin / Ramazan | 10 | `03-etki-ve-plan.md` dala geldikten sonra, kodlamadan önce |
-| **H7-3** | H7 kabul koşulları (`02-kabul-kriterleri.md` veya Issue `#47` kabul maddeleri) | Ramazan Berat Koç | `H7-1` | 20 | İhsan / Metin | 10 | Kabul koşulları eklendikten hemen sonra, `H7-4` öncesi |
-| **H7-4** | Arayüz değişikliği (`index.html` + `src/ui.js` — `#slots` üstü açıklama) | İhsan Kart | `H7-2`, `H7-3` | 25 | Ramazan / Metin | 15 | Kod PR'ı açıldıktan sonra, tarayıcı doğrulamasıyla birlikte |
-| **H7-5** | Regresyon ve yeni H7 tarayıcı doğrulaması (`node --test`, `browser_smoke.py`, CI) | Metin / Ramazan | `H7-4` | 25 | İhsan Kart | 15 | Test commit'i ve yeşil CI sonrası |
+| **H7-2** | `feat/h7-doktor-saat-aciklamasi` dalı, tespit kontrolü ve `03-etki-ve-plan.md` | İhsan Kart | `H7-1` | 20 | Metin / Ramazan | 10 | `03-etki-ve-plan.md` PR `#48` üzerinde |
+| **H7-3** | H7 kabul koşulları (`hafta07/docs/04-kabul-kosullari.md`, `H7-B01–B05`) | Ramazan Berat Koç | `H7-1` | 20 | İhsan / Metin | 10 | `fea6f16` eklendikten hemen sonra, `H7-4` öncesi *(tamamlandı)* |
+| **H7-4** | Arayüz değişikliği (`index.html` + `src/ui.js` — `#doctor-slot-help`) | İhsan Kart | `H7-2`, `H7-3` | 25 | Ramazan / Metin | 15 | Kod commit'i sonrası, tarayıcı doğrulamasıyla birlikte |
+| **H7-5** | Regresyon ve `H7-B01–B05` tarayıcı doğrulaması (`node --test`, `browser_smoke.py`, CI) | Metin / Ramazan | `H7-4` | 25 | İhsan Kart | 15 | Test commit'i ve yeşil CI sonrası |
 | **H7-6** | Kapanış belgeleri, son inceleme ve `feat/h7-doktor-saat-aciklamasi` → `main` birleştirmesi | Ekip (İhsan / Metin / Ramazan) | `H7-5` | 20 | Bağımsız üye *(yazarı hariç)* | 15 | `main` PR'ı açıldıktan sonra; onay gelmeden birleştirilmez |
 | **Toplam** | **6 iş paketi** | **3 üye** | — | **125 dk** | — | **75 dk** | **Toplam emek: 200 dk (~3,33 kişi-saat)** |
 
@@ -68,7 +68,7 @@ Metin Efe Uğur'un [Issue #47](https://github.com/metinefeugur7-wq/klinik-randev
 
 ## 4. Riskler ve Önlemler (İki Risk)
 
-| Kod | Risk | Olasılık / Etki | Belirti | Önlem ve Sorumlu |
-|---|---|---|---|---|
-| **RSK-H7-01** | **Dar ekran (`B09`, `390×844`) ve mevcut tarayıcı testi regresyonu:** B1 panelinde `#slots` üstüne eklenen açıklama öğesinin `390×844` dar ekranda yatay taşmaya (`scrollWidth > clientWidth`) yol açması, Hasta/Resepsiyon rollerinde görünür kalarak akışı kalabalıklaştırması veya `.legend` / `#slots` / `#booking-summary` seçicilerine bağlı mevcut 11 tarayıcı testinden (`T01–T06`, `B07–B09`, `ALT02-A/B`) birini kırması. | Orta / Orta | `tests/browser_smoke.py` (`B09` veya rol senaryoları) başarısız olur ya da CI `browser-smoke` işi kırmızıya düşer. | Öğe Hasta ve Resepsiyon rollerinde `hidden` niteliğiyle tamamen gizlenir (`hidden = model.canBook`); mevcut `id`, `class` ve `data-testid` adları değiştirilmez; metin sarmalanabilir ve kısa tutulur. Kod sonrası `tests/browser_smoke.py` hem yerelde hem CI'da çalıştırılır. *(Sorumlu: İhsan / doğrulayan: Metin)* |
-| **RSK-H7-02** | **Kabul koşulları beklenmeden kodlama yapılması veya kapsam kayması (`AC-08b` / `src/rules.js`):** Ramazan'ın kabul koşulları kesinleşmeden kodlamaya başlanması sonucu metin, konum, erişilebilirlik (`aria-*`) veya görünürlük beklentisinin sonradan değişip yeniden iş çıkarması; ya da değişiklik sırasında yanlışlıkla `src/rules.js` / saat düğmesi `disabled` davranışına dokunularak `AC-08b` ve 40 Node testinin bozulması. | Düşük–Orta / Yüksek | PR incelemesinde metin/konum uyumsuzluğu çıkar veya `node --test tests/*.test.cjs` (40 test) başarısız olur. | Kodlamaya (`index.html`, `src/ui.js`) **yalnızca Ramazan kabul koşullarını ekledikten sonra** başlanır; `src/demo-data.js`, `src/repository.js` ve `src/rules.js` dosyalarına hiç dokunulmaz (`src/ui.js` yalnız `model.canBook` değerini okur); her commit sonrası `40/40` Node testi ve bağımsız inceleme zorunlu tutulur. *(Sorumlu: İhsan / inceleyen: Ramazan)* |
+| Kod | Risk | İlgili Kabul Koşulu | Olasılık / Etki | Belirti | Önlem ve Sorumlu |
+|---|---|---|---|---|---|
+| **RSK-H7-01** | **Dar ekran (`390×844`) yatay taşması ve mevcut tarayıcı testi regresyonu:** B1 panelinde `#slots` üstüne eklenen `#doctor-slot-help` öğesinin `390×844` dar ekranda yatay taşmaya (`scrollWidth > clientWidth`) yol açması veya `.legend` / `#slots` / `#booking-summary` seçicilerine bağlı mevcut 11 tarayıcı testinden (`T01–T06`, `B07–B09`, `ALT02-A/B`) birini kırması. | **`H7-B05`** *(ve `B09`)* | Orta / Orta | `H7-B05` (`390×844`, Doktor · Selin Kaya) veya `B09` kontrolünde yatay taşma oluşur ya da CI `browser-smoke` işi kırmızıya düşer. | `#doctor-slot-help` sarmalanabilir kısa metin ve basit blok stiliyle (`.slot-help`) tanımlanır; mevcut `id`, `class` ve `data-testid` adlarına dokunulmaz. Değişiklik sonrası `H7-B05` ve `tests/browser_smoke.py` yerelde ve CI'da çalıştırılır. *(Sorumlu: İhsan / doğrulayan: Metin)* |
+| **RSK-H7-02** | **Rol değişiminde eski açıklama metninin veya eski saat seçiminin ekranda kalması:** Hasta → Doktor → Hasta (veya Doktor → Resepsiyon) geçişlerinde `#doctor-slot-help` açıklamasının gizlenmeyip ekranda kalması, önceki saat seçiminin (`09:30`) temizlenmemesi veya bu geçiş sırasında yetki/onay davranışının (`AC-08b`, `src/rules.js`) bozulması. | **`H7-B03`** *(ve `H7-B04`)* | Düşük–Orta / Yüksek | Hasta veya Resepsiyon rolünde `#doctor-slot-help` görünür kalır, eski saat seçimi sürer ya da yeniden seçim yapılmadan `#book-appointment` etkinleşir. | `renderSlots(model)` içinde `#doctor-slot-help` doğrudan `model.canBook` ile güncellenir (`hidden = model.canBook` ve `canBook` iken metin temizlenir); her rol değişiminde `state.selectedTime = null` korunur; `src/rules.js` değiştirilmez. `H7-B03` / `H7-B04` geçişleri ve `40/40` Node testi doğrulanır. *(Sorumlu: İhsan / inceleyen: Ramazan & Metin)* |
