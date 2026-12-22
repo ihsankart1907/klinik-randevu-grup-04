@@ -5,7 +5,7 @@
 - **Başlangıç tarihi:** `22.12.2026` (saatler Türkiye saatidir, UTC+3)
 - **Başlangıç sürümü:** `main` · `c100d1c` (`c100d1c4b21898bb62b0bca7365f6786f17568dd`, PR `#40` birleştirmesi — H5 kapanış sürümü)
 - **Çalışma dalı:** `test/h6-karar-tablosu` (`main` `c100d1c` üzerinden açıldı)
-- **İlgili iş kartı (GitHub Issue):** `[Ortak depoda açılınca #no eklenecek]`
+- **İlgili iş kartı (GitHub Issue):** [#42](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/issues/42) (`H6: Karar tablosu testleri, regresyon, tarayıcı doğrulaması ve GitHub Actions CI`)
 - **Yardım beyanı:** yapay zekâ asistanı yardımıyla hazırlandı; İhsan okudu ve onayladı.
 
 ---
