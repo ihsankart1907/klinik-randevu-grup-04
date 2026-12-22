@@ -1,0 +1,34 @@
+name: H6 Testler (CI)
+
+on:
+  push:
+    branches:
+      - main
+      - test/h6-karar-tablosu
+  pull_request:
+    branches:
+      - main
+      - test/h6-karar-tablosu
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  node-tests:
+    name: Node.js Otomatik Testler
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js 22 kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Node sürümünü göster
+        run: node -v
+
+      - name: Testleri çalıştır (tests/*.test.cjs)
+        run: node --test tests/*.test.cjs

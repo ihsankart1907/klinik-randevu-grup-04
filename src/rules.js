@@ -40,12 +40,13 @@
         a.time === time && a.status !== 'cancelled') || null;
     }
 
-    // İptal koşulları: kayıt var, rol Hasta, kayıt seçili hastanın, durum Bekliyor (DK-K01–K06).
+    // İptal koşulları: kayıt var, rol Hasta, kayıt seçili hastanın, seçili doktor/tarihte, durum Bekliyor (DK-K01–K06, H6-C01–C02).
     function cancelEligibility(id, c) {
       const appointment = repository.findById(id);
       if (!appointment) return {ok: false, code: 'NOT_FOUND'};
       if (!c || c.role !== 'patient') return {ok: false, code: 'ROLE'};
       if (appointment.patientId !== c.patientId) return {ok: false, code: 'OWNER'};
+      if (appointment.doctorId !== c.doctorId || appointment.date !== c.date) return {ok: false, code: 'SCOPE'};
       if (appointment.status !== 'pending') return {ok: false, code: 'STATUS'};
       return {ok: true, appointment};
     }
