@@ -4,7 +4,7 @@ Sürüm 0.1 · Tarih: 22.12.2026 (Türkiye saati) · Hazırlayan: Ramazan Berat 
 
 İş kartı: #42 · Dal: `test/h6-karar-tablosu` · Uygulama kodu: `main` `c100d1c` (dal ucu `c1cb0db` üzerinde `src/` değişmemiştir)
 
-Yardım beyanı: yapay zekâ asistanı (Claude) yardımıyla hazırlandı; Ramazan'ın okuması ve onayı beklenmektedir.
+Yardım beyanı: yapay zekâ asistanı (Claude) yardımıyla hazırlandı; Ramazan okudu ve onayladı.
 
 ## 1. Çalıştırma
 
@@ -13,7 +13,7 @@ Yardım beyanı: yapay zekâ asistanı (Claude) yardımıyla hazırlandı; Ramaz
 | Komut | `node --test --test-reporter=tap tests/*.test.cjs` |
 | Ortam | Claude'un Linux çalışma alanı, Node `v22.23.5` |
 | Zaman | 22.12.2026, yaklaşık 13:45 (Türkiye saati) |
-| Test dosyaları | `tests/h6-decision.test.cjs`, `tests/h6-helpers.cjs` |
+| Test dosyaları | `tests/h6-decision.test.cjs`, `tests/h6-helpers.cjs` (40 testlik toplam `tests/*.test.cjs` koşusudur) |
 | Tüm testler | 40 (H5: 15, H6: 25); geçen 38, kalan 2, atlanan 0 |
 | Tekrar (Ramazan'ın kendi Mac'i) | 22.12.2026, yaklaşık 13:49 (Türkiye saati) · commit `98073d7` · macOS Terminal · Node `v22.13.1` · 40 testten 38 geçti, 2 kaldı (`H6-C01`, `H6-C02`, `true !== false`), atlanan 0 · ekran görüntüleri Ramazan'dadır |
 
