@@ -10,6 +10,9 @@ Kullanım:
     python tests/browser_smoke.py --evidence-dir artifacts/h6-browser
 
 Yardım beyanı: yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve onayladı.
+
+H7-B01–B05 senaryoları (hafta07/docs/04-kabul-kosullari.md) Ramazan Berat Koç'un
+görevi olarak yapay zekâ asistanı yardımıyla eklenmiştir.
 """
 
 from __future__ import annotations
@@ -483,6 +486,137 @@ def test_alt02b_cancel_write_error_only(browser: Browser, evidence_dir: Optional
         ctx.close()
 
 
+# ---------------------------------------------------------------------------
+# H7-B01–B05: Doktor rolü saat açıklaması (hafta07/docs/04-kabul-kosullari.md)
+# ---------------------------------------------------------------------------
+
+HELP_TEXT = "“Uygun” saat boştur. Doktor rolünde saat seçemez ve randevu açamazsınız."
+START_TOTALS = {"pending": 2, "completed": 1, "cancelled": 1, "total": 4}
+
+
+def reception_totals(page: Page) -> dict[str, int]:
+    page.locator("#role-reception").click()
+    return get_totals(page)
+
+
+def stored_count(page: Page) -> int:
+    return len(appointment_ids(page))
+
+
+def assert_all_slots_disabled(page: Page) -> None:
+    assert page.locator("#slots button").count() == 10
+    assert page.locator("#slots button:disabled").count() == 10
+    assert page.locator("#book-appointment").is_disabled()
+
+
+def test_h7_b01_help_before_slots(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        assert page.locator("#doctor-select").input_value() == "deniz"
+        page.locator("#role-doctor").click()
+        help_box = page.locator("#doctor-slot-help")
+        assert help_box.is_visible()
+        assert help_box.inner_text().strip() == HELP_TEXT
+        before = page.evaluate(
+            """() => Boolean(document.getElementById('doctor-slot-help')
+                .compareDocumentPosition(document.getElementById('slots'))
+                & Node.DOCUMENT_POSITION_FOLLOWING)"""
+        )
+        assert before, "Açıklama saat ızgarasından önce değil"
+        slot = page.locator('[data-testid="slot-0930"]')
+        assert "Uygun" in slot.inner_text() and slot.is_disabled()
+        maybe_shot(page, evidence_dir, "H7-B01-doktor-aciklama.png")
+        assert_no_errors(cerr, perr)
+        return "Açıklama saatlerden önce görünür; 09:30 Uygun ve seçime kapalı"
+    finally:
+        ctx.close()
+
+
+def test_h7_b02_doctor_cannot_book(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        assert reception_totals(page) == START_TOTALS
+        count = stored_count(page)
+        page.locator("#role-doctor").click()
+        assert_all_slots_disabled(page)
+        page.locator('[data-testid="slot-0930"]').click(force=True)
+        page.locator("#book-appointment").click(force=True)
+        assert_all_slots_disabled(page)
+        assert reception_totals(page) == START_TOTALS
+        assert stored_count(page) == count and "R008" not in appointment_ids(page)
+        assert_no_errors(cerr, perr)
+        return "On saat ve onay düğmesi pasif; B3 2/1/1/4 kaldı, yeni kayıt yok"
+    finally:
+        ctx.close()
+
+
+def test_h7_b03_role_switch(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        help_box = page.locator("#doctor-slot-help")
+        slot = page.locator('[data-testid="slot-0930"]')
+        book = page.locator("#book-appointment")
+        assert not help_box.is_visible()
+        slot.click()
+        assert slot.get_attribute("aria-pressed") == "true" and book.is_enabled()
+        page.locator("#role-doctor").click()
+        assert help_box.is_visible()
+        assert slot.get_attribute("aria-pressed") != "true" and book.is_disabled()
+        page.locator("#role-patient").click()
+        assert not help_box.is_visible()
+        assert help_box.text_content() == ""
+        assert slot.get_attribute("aria-pressed") != "true" and book.is_disabled()
+        assert_no_errors(cerr, perr)
+        return "Hasta -> Doktor -> Hasta: açıklama yalnız Doktorda; eski seçim temizlendi, onay pasif"
+    finally:
+        ctx.close()
+
+
+def test_h7_b04_reception_books_once(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        page.locator("#role-doctor").click()
+        page.locator("#role-reception").click()
+        assert not page.locator("#doctor-slot-help").is_visible()
+        page.locator("#patient-select").select_option("kaan")
+        assert get_totals(page) == START_TOTALS
+        page.locator('[data-testid="slot-0930"]').click()
+        assert get_totals(page) == START_TOTALS
+        assert "R008" not in appointment_ids(page)
+        page.locator("#book-appointment").click()
+        ids = appointment_ids(page)
+        assert ids.count("R008") == 1 and "R009" not in ids
+        assert "Kaan" in page.locator('article[data-appointment-id="R008"]').inner_text()
+        assert get_totals(page) == {"pending": 3, "completed": 1, "cancelled": 1, "total": 5}
+        maybe_shot(page, evidence_dir, "H7-B04-resepsiyon-R008.png")
+        assert_no_errors(cerr, perr)
+        return "Seçimde kayıt yok; onayla Kaan için tek R008 oluştu, B3 3/1/1/5"
+    finally:
+        ctx.close()
+
+
+def test_h7_b05_narrow_doctor(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser, viewport={"width": 390, "height": 844})
+    try:
+        page.locator("#role-doctor").click()
+        page.locator("#doctor-select").select_option("selin")
+        help_box = page.locator("#doctor-slot-help")
+        assert help_box.is_visible()
+        box = help_box.bounding_box()
+        assert box is not None and box["x"] >= 0 and box["x"] + box["width"] <= 390, box
+        width = page.evaluate("() => document.documentElement.scrollWidth")
+        assert width <= 390, f"Yatay taşma var: {width}"
+        for testid, label in [("slot-0930", "Dolu"), ("slot-1100", "Kapalı"), ("slot-1300", "Uygun")]:
+            text = page.locator(f'[data-testid="{testid}"]').inner_text()
+            assert label in text, f"{testid}: {text}"
+        assert_all_slots_disabled(page)
+        maybe_shot(page, evidence_dir, "H7-B05-dar-ekran-doktor.png")
+        assert_no_errors(cerr, perr)
+        return f"390x844 taşma yok (scrollWidth={width}); Selin Kaya: 09:30 Dolu, 11:00 Kapalı, 13:00 Uygun"
+    finally:
+        ctx.close()
+
+
 TESTS: list[tuple[str, Callable[[Browser, Optional[Path]], str]]] = [
     ("T01", test_t01_cancel_rules_box),
     ("T02", test_t02_cancel_abort_alt01),
@@ -495,6 +629,11 @@ TESTS: list[tuple[str, Callable[[Browser, Optional[Path]], str]]] = [
     ("B09", test_b09_narrow_viewport_390x844),
     ("ALT02-A", test_alt02a_corrupt_storage_fallback),
     ("ALT02-B", test_alt02b_cancel_write_error_only),
+    ("H7-B01", test_h7_b01_help_before_slots),
+    ("H7-B02", test_h7_b02_doctor_cannot_book),
+    ("H7-B03", test_h7_b03_role_switch),
+    ("H7-B04", test_h7_b04_reception_books_once),
+    ("H7-B05", test_h7_b05_narrow_doctor),
 ]
 
 
