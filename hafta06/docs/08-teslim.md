@@ -70,7 +70,11 @@ Yardım beyanı: Yapay zekâ asistanı yardımıyla hazırlandı; İhsan okudu v
 
 ### Kişisel açıklama — Metin Efe Uğur (`metinefeugur7-wq`)
 
-*[Metin tarafından eklenecek]*
+Bu hafta modüler `index.html` uygulamasını doğrudan `file://` protokolü üzerinden gerçek tarayıcıda sınayan `tests/browser_smoke.py` betiğini ve `hafta06/docs/05-tarayici.md` doğrulama kaydını hazırladım (`5f2770b`, `c1cb0db`). Ramazan'ın geri bildirimi üzerine betiği rehbere uyumlu olacak biçimde `B07` (yenileme kalıcılığı, Doktor tamamlama ve sıfırlama), `B08` (açılışta saklama engeli), `B09` (`390×844` dar ekran yatay taşma kontrolü), `ALT02-B` (yalnız iptal yazımında hata) ve CI adımı için `--evidence-dir` bayrağını destekleyecek şekilde güncelledim (`6b43447`, `98c13a9`). Güncelleme sırasında test betiğindeki `localStorage` anahtarını (`ygs-klinik-randevu-demo-v1`) doğrulayıp düzelttim; kendi Windows bilgisayarımda Microsoft Edge `159.0.4402.72` (headless) ile çalıştırdığımda **11/11 geçti, 0 konsol/sayfa hatası** sonucunu aldım ve `--evidence-dir` ile 6 PNG ekran görüntüsü + `summary.json` kanıtının üretildiğini doğruladım. Aynı betik GitHub Actions CI (`Run #4`, Linux Chromium) ve İhsan'ın bağımsız incelemesinde de 11/11 geçti.
+
+Bağımsız inceleyici olarak Ramazan'ın `tests/h6-helpers.cjs`, `tests/h6-decision.test.cjs`, `tests/h6-regression.test.cjs` dosyalarını (`edcd7c9`) ve `02–04` belgelerini (`98073d7`, `38f4413`, `1368fb2`, `3f20fdc`) inceledim; kendi Windows bilgisayarımda Node `v24.19.0` ile iki kez çalıştırdım. `H6-B01` düzeltmesi öncesi `38/40` (`H6-C01` ve `H6-C02` başarısız; `src/rules.js` içindeki eksik doktor/tarih denetimi doğrulandı), İhsan'ın `83a9eae` (`SCOPE`) düzeltmesi sonrası ise `40/40` geçtiğini gözlemleyip yazılı inceleme ve onaylarımı Issue `#42`'ye kaydettim. Tarayıcı duman testlerinin `file://`, dar ekran ve depolama hatası gibi kullanıcı senaryolarını doğrularken, karar/bağlam birim testlerinin ekrandan görünmeyen servis kusurlarını nasıl yakaladığını somut olarak gördüm. `NFR-01–03` bu haftada da ölçülmedi ve belgelerde "Ölçülmedi" olarak bırakıldı.
+
+Yardım beyanı: yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve onayladı.
 
 ### Kişisel açıklama — Ramazan Berat Koç (`beratkoc33`)
 
