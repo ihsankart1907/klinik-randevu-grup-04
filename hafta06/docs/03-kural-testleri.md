@@ -11,10 +11,11 @@ Yardım beyanı: yapay zekâ asistanı (Claude) yardımıyla hazırlandı; Ramaz
 | Alan | Kayıt |
 |---|---|
 | Komut | `node --test --test-reporter=tap tests/*.test.cjs` |
-| Ortam | Claude'un Linux çalışma alanı, Node `v22.23.5` (Ramazan'ın kendi bilgisayarında **henüz çalıştırılmadı**) |
+| Ortam | Claude'un Linux çalışma alanı, Node `v22.23.5` |
 | Zaman | 22.12.2026, yaklaşık 13:45 (Türkiye saati) |
 | Test dosyaları | `tests/h6-decision.test.cjs`, `tests/h6-helpers.cjs` |
 | Tüm testler | 40 (H5: 15, H6: 25); geçen 38, kalan 2, atlanan 0 |
+| Tekrar (Ramazan'ın kendi Mac'i) | 22.12.2026, yaklaşık 13:49 (Türkiye saati) · commit `98073d7` · macOS Terminal · Node `v22.13.1` · 40 testten 38 geçti, 2 kaldı (`H6-C01`, `H6-C02`, `true !== false`), atlanan 0 · ekran görüntüleri Ramazan'dadır |
 
 ## 2. Bulgu H6-B01 (açık)
 
