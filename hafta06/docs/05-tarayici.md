@@ -1,64 +1,65 @@
-# 6. hafta — Tarayıcı doğrulaması (`tests/browser_smoke.py`)
+# 6. hafta — Tarayıcı doğrulaması (`T01–T06`, `B07–B09`, `ALT02-A/B`)
 
-Sürüm 0.1 · Tarih: 22.12.2026 13:38 (Türkiye saati, UTC+3) · Hazırlayan: Metin Efe Uğur (`metinefeugur7-wq`) · İnceleyen: Ramazan Berat Koç / İhsan Kart
+Sürüm 0.2 · Tarih: 22.12.2026 (Türkiye saati, UTC+3) · Hazırlayan: Metin Efe Uğur (`metinefeugur7-wq`) · İnceleyen: Ramazan Berat Koç (`beratkoc33`) / İhsan Kart (`ihsankart1907`)
 
-İlgili iş kartı: [#42](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/issues/42) · Çalışma dalı: `test/h6-karar-tablosu` · Taban sürüm: `main` `c100d1c`
+İş kartı: #42 · Dal: `test/h6-karar-tablosu` · Uygulama kodu: `main` `c100d1c` (dal ucu `98073d7` üzerinde `index.html` ve `src/` değişmemiştir)
 
 Yardım beyanı: yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve onayladı.
 
-## 1. Çalıştırma kaydı
+## 1. Çalıştırma ortamı ve komut
 
 | Alan | Kayıt |
 |---|---|
-| Çalıştıran | Metin Efe Uğur (`metinefeugur7-wq`, kendi Windows bilgisayarı) |
-| Tarih ve saat | `22.12.2026 13:38` (Türkiye saati, UTC+3) |
-| Uygulama sürümü | `test/h6-karar-tablosu` (`c100d1c`, modüler `index.html` + `src/demo-data.js`, `src/repository.js`, `src/rules.js`, `src/ui.js`) |
-| Açma yöntemi | Doğrudan `file://` üzerinden `index.html` (yerel HTTP sunucusu yok; klasik UMD `<script src>`) |
-| İşletim sistemi | `Microsoft Windows NT 10.0.26300.0` |
-| Python ve tarayıcı | `Python 3.14.6` · `Microsoft Edge (Playwright msedge) 159.0.4402.72` (headless) |
-| Komut (proje kökünde) | `python tests/browser_smoke.py` |
-| Planlanan / yürütülen | `11 / 11` (`T01–T06`, `B07–B09`, `ALT02-A`, `ALT02-B`) |
-| Geçen / başarısız | `11 / 0` (0 konsol hatası, 0 sayfa hatası) |
+| Test betiği | `tests/browser_smoke.py` |
+| Hedef | `index.html` doğrudan `file://` protokolüyle (yerel HTTP sunucusu kullanılmadan) |
+| Çalıştırma komutu | `python tests/browser_smoke.py --evidence-dir <dizin>` |
+| İşletim sistemi | Windows (`Microsoft Windows NT 10.0.26300.0`) |
+| Çalışma zamanı | Python `3.14.6` + `playwright` (senkron API) |
+| Tarayıcı | Microsoft Edge `159.0.4402.72` (`msedge` kanalı, headless; CI/Linux ortamında Playwright Chromium ilk tercih olarak denenir) |
+| Zaman | 22.12.2026, ~13:50 (Türkiye saati, UTC+3) |
+| Kanıt çıkışı (`--evidence-dir`) | 6 PNG ekran görüntüsü (`T03`, `B07`, `B08`, `B09`, `ALT02-A`, `ALT02-B`) ve `summary.json` üretildi |
+| Sonuç | **11/11 geçti, 0 kaldı**, 0 konsol/sayfa hatası |
 
-## 2. Senaryo ve sonuç tablosu
+> Not (v0.2 güncellemesi): İlk sürüm (`5f2770b` / `c1cb0db`) sonrasında Ramazan'ın geri bildirimi doğrultusunda `B07`, `B08` (açılışta saklama engeli), `B09` (`390×844` dar ekran), `ALT02-B` (yalnız iptal yazımında hata) tanımları ve CI uyumlu `--evidence-dir` bayrağı güncellenerek aynı ortamda yeniden yürütülmüştür.
 
-Her senaryo taze ve yalıtılmış bir tarayıcı bağlamında (`browser.new_context`) çalıştırılmıştır:
+## 2. Senaryo sonuçları
 
-| Test | Referans | Beklenen davranış | Gerçek sonuç | Durum |
-|---|---|---|---|---|
-| **T01** | `H3-AC01, H3-AC02` | `#cancel-rules` alanında tüm iptal kuralı ifadeleri pencere açılmadan görünür | Eksik ifade: yok | **Geçti** |
-| **T02** | `H3-AC04a, ALT-01` | `R001` iptal → `İptal` (vazgeç): kayıt `Bekliyor`, `09:00` `Dolu`, `"iptal edilmedi"` mesajı, toplamlar değişmez | `R001=Bekliyor`, `09:00=Dolu`, `2/1/1/4 → 2/1/1/4`, `"R001 iptal edilmedi..."` | **Geçti** |
-| **T03** | `H3-AC03, H3-AC04b, AC-03` | `R001` iptal → `Tamam`: onay metninde `R001`/`Ece Yılmaz`/`09:00`/`Tamam:`/`İptal:`; kayıt `İptal edildi` listede; `09:00` `Uygun`; toplam kayıt 4 | `R001=İptal edildi`, `09:00=Uygun`, `2/1/1/4 → 1/1/2/4`, `onay_metni_ok=True` | **Geçti** |
-| **T04** | `H3-AC05` | `R003` (`Tamamlandı`) satırında `İptal et` düğmesi yok, `11:00` `Kapalı` | `R003=Tamamlandı`, `iptal_dugmesi=0`, `11:00=Kapalı` | **Geçti** |
-| **T05** | `H3-AC06, FR-03` | Hasta rolünde Kaan seçilince yalnız Kaan'ın kayıtları (`R002`, `R004`) listelenir | `Kaan kayıtları=['R002', 'R004']` | **Geçti** |
-| **T06** | `H3-AC04, FR-06` | `09:30`'a yeni randevu oluştur → iptalden vazgeç → onayla zincirinde Resepsiyon toplamları `2/1/1/4 → 3/1/1/5 → 3/1/1/5 → 2/1/2/5` | `yeni=R008`, `2/1/1/4 → 3/1/1/5 → 3/1/1/5 → 2/1/2/5` | **Geçti** |
-| **B07** | `H5-5.5, AC-04a/b, AC-08b` | `script[src]` sırası `demo-data → repository → rules → ui`; Resepsiyon `0` işlem düğmesi; Doktor tüm saatler pasif ve `0` iptal düğmesi | 4 betik doğru sırada, `resepsiyon_dugme=0`, `doktor_iptal=0`, `doktor_tamamla=2`, `slotlar_pasif=True` | **Geçti** |
-| **B08** | `AC-05, BR-01` | Doktor `R001`'i `Tamamlandı` yapınca durum `Tamamlandı`, `09:00` `Kapalı` (pasif), toplamlar `2/1/1/4 → 1/2/1/4` | `R001=Tamamlandı`, `09:00=Kapalı (pasif=True)`, `2/1/1/4 → 1/2/1/4` | **Geçti** |
-| **B09** | `H5-5.3/5.5, BR-01` | `R001` iptal + `09:00`'a `R008` oluşturma sonrası `reload` kalıcılığı; `#reset-data` vazgeç veriyi korur, onayla başlangıca döner | `reload` sonrası `R001=İptal edildi`, `R008=Bekliyor`, `09:00=Dolu`; `reset` vazgeç korudu, onay sonrası `Bekliyor` ve `2/1/1/4` | **Geçti** |
-| **ALT02-A** | `H4-R04, H5-S06` | `localStorage.setItem` yazma hatasında iptal bellekte uygulanır (`persistent: false`), `info` tonunda kalıcılık uyarısı ve `"Yalnız bu oturumun belleği"` görünür, `reload` başlangıca döner | `R001=İptal edildi`, `09:00=Uygun`, `tone=info`, `"Kaydetme: Yalnız bu oturumun belleği."`, `reload` sonrası `R001=Bekliyor` | **Geçti** |
-| **ALT02-B** | `H5-5.3, validateData` | `localStorage`'da bozuk JSON (`{bozuk-json-verisi`) varsa uygulama çökmeden sentetik başlangıç verisine döner ve kurtarma mesajı gösterir | `"Önceki demo kaydı okunamadı. Başlangıçtaki sentetik veriler yüklendi."`, `R001=Bekliyor`, `2/1/1/4` | **Geçti** |
+| Kimlik | Kapsam / Kontrol | Sonuç |
+|---|---|---|
+| `T01` | `#cancel-rules` kural kutusu görünür; `Bekliyor`, `Tamamlandı`, `İptal edildi`, `silinmez`, `Tamam`, `İptal` ifadeleri mevcut | Geçti |
+| `T02` | `ALT-01` iptalden vazgeçme (`confirm` → İptal): `R001` `Bekliyor`, `09:00` `Dolu`, `info` bildirimi (`R001 iptal edilmedi`) | Geçti |
+| `T03` | `AC-03` / `BR-01` onaylı iptal (`confirm` → Tamam): `R001` `İptal edildi` (silinmez), iptal düğmesi kalkar, `09:00` `Uygun` olur | Geçti |
+| `T04` | `R003` (`Tamamlandı`) kaydında `İptal et` düğmesi yok, `11:00` `Kapalı` (devre dışı) | Geçti |
+| `T05` | Hasta filtresi (`Kaan Demir`): yalnız `[R002, R004]` görünür; `R004` için iptal düğmesi yok, B3 günlük toplamlar kilitli | Geçti |
+| `T06` | Oluştur (`09:30` → `R008`) → vazgeç → onayla zinciri; Resepsiyon günlük toplamları `2/1/1/4 → 3/1/1/5 → 3/1/1/5 → 2/1/2/5` | Geçti |
+| `B07` | Klasik `<script src>` yükleme sırası (`demo-data → repository → rules → ui`), sayfa yenilemede kalıcılık (`R001` iptal + `R008` oluşturma), Resepsiyon/Doktor rol sınırları, Doktor `R002` tamamlama (`10:00` `Kapalı`) ve `#reset-data` vazgeç/onay akışı | Geçti |
+| `B08` | Açılışta saklama engeli (`localStorage` açılışta `SecurityError` fırlatır): açılış uyarısı (`izin vermiyor`), `#storage-label` `"Yalnız bu oturumun belleği"`, oturum içi `R001` iptali çalışır ve yenilemede `Bekliyor` durumuna döner | Geçti |
+| `B09` | `390×844` dar ekran: yatay taşma yok (`scrollWidth = 390 <= innerWidth`), temel denetimler görünür ve `R001` iptal akışı taşma olmadan çalışır | Geçti |
+| `ALT02-A` | Açılışta bozuk `localStorage` verisi (`{bozuk-json-verisi`): güvenli tohum veriye dönüş (`R001` `Bekliyor`, Resepsiyon `2/1/1/4`), `"Önceki demo kaydı okunamadı"` uyarısı | Geçti |
+| `ALT02-B` | Yalnız iptal yazımında hata (açılışta yerel kayıt çalışır, yalnızca `R001` iptali sırasında `localStorage.setItem` `QuotaExceededError` fırlatır): bellek içi iptal uygulanır, `info` uyarısı (`Kalıcı kayıt yapılamadı`) ve `"Yalnız bu oturumun belleği"` gösterilir; önceki kalıcı kopya korunur ve yenilemede `R001` `Bekliyor` döner | Geçti |
 
-## 3. Ham çıktı
+## 3. Ham çalıştırma çıktısı
 
 ```text
-Browser: Microsoft Edge (Playwright msedge) 159.0.4402.72
-Target : file:///.../index.html
-[PASS] T01      (H3-AC01, H3-AC02) | Eksik ifade: yok
-[PASS] T02      (H3-AC04a, ALT-01) | R001=Bekliyor, 09:00=Dolu, toplamlar 2/1/1/4->2/1/1/4, mesaj='R001 iptal edilmedi. Randevunuz Bekliyor durumunda kalmaya devam ediyor.'
-[PASS] T03      (H3-AC03, H3-AC04b, AC-03) | R001=İptal edildi, 09:00=Uygun, toplamlar 2/1/1/4->1/1/2/4, onay_metni_ok=True
-[PASS] T04      (H3-AC05) | R003=Tamamlandı, iptal_dugmesi=0, 11:00=Kapalı
-[PASS] T05      (H3-AC06, FR-03) | Kaan kayıtları=['R002', 'R004']
-[PASS] T06      (H3-AC04, FR-06) | yeni=R008, zincir=2/1/1/4->3/1/1/5->3/1/1/5->2/1/2/5
-[PASS] B07      (H5-5.5, AC-04a/b, AC-08b) | scripts=['src/demo-data.js', 'src/repository.js', 'src/rules.js', 'src/ui.js'], resepsiyon_dugme=0, doktor_iptal=0, doktor_tamamla=2, slotlar_pasif=True
-[PASS] B08      (AC-05, BR-01) | R001=Tamamlandı, 09:00=Kapalı(pasif=True), toplamlar 2/1/1/4->1/2/1/4
-[PASS] B09      (H5-5.3/5.5, BR-01) | reload(R001=İptal edildi, R008=Bekliyor, 09:00=Dolu), reset_vazgec_korundu=True, reset_sonrasi=Bekliyor/2/1/1/4
-[PASS] ALT02-A  (H4-R04, H5-S06) | bellek(R001=İptal edildi, 09:00=Uygun, tone=info), etiket='Kaydetme: Yalnız bu oturumun belleği.', reload_sonrasi_R001=Bekliyor
-[PASS] ALT02-B  (H5-5.3, validateData) | kurtarma_mesaji='Önceki demo kaydı okunamadı. Başlangıçtaki sentetik veriler yüklendi.', R001=Bekliyor, toplamlar=2/1/1/4
+Target: file:///.../index.html
+Browser: msedge (channel) 159.0.4402.72
+Evidence dir: ...\h6_evidence
+PASS | T01     | #cancel-rules kutusu görünür ve tüm kural/onay metinlerini içeriyor
+PASS | T02     | R001 vazgeçme sonrası Bekliyor, 09:00 Dolu ve info bildirimi doğrulandı
+PASS | T03     | R001 İptal edildi (silinmedi), düğme kalktı ve 09:00 Uygun oldu
+PASS | T04     | R003 Tamamlandı: İptal et düğmesi yok, 11:00 Kapalı (devre dışı)
+PASS | T05     | Kaan yalnızca [R002, R004] görür; R004 iptal düğmesi yok ve B3 kilitli
+PASS | T06     | Toplam zinciri 2/1/1/4 -> 3/1/1/5 -> 3/1/1/5 -> 2/1/2/5 doğrulandı
+PASS | B07     | Script sırası, yenileme kalıcılığı, Doktor tamamlama ve sıfırlama doğrulandı
+PASS | B08     | Açılışta saklama engeli: bellek uyarısı, oturum içi iptal ve yenilemede dönüş doğrulandı
+PASS | B09     | 390x844 dar ekranda yatay taşma yok (scrollWidth=390), kontroller görünür ve iptal akışı çalıştı
+PASS | ALT02-A | Bozuk JSON güvenli biçimde tohum verilere (2/1/1/4) döndü ve uyarı verdi
+PASS | ALT02-B | Yalnız iptal yazımında hata: bellek içi iptal + uyarı + önceki kalıcı kopya korundu
 Summary: 11/11 passed, 0 failed
 ```
 
-## 4. Sınırlar ve ölçülmeyenler
+## 4. Sınırlar ve ölçülmemiş maddeler
 
-- Bu betik (`tests/browser_smoke.py`) yalnızca `file://` üzerindeki yukarıdaki 11 tarayıcı duman ve alternatif akış senaryosunu doğrular; GitHub Actions CI iş akışındaki `node --test tests/*.test.cjs` komutunun parçası değildir (yerel tarayıcı doğrulamasıdır).
-- `NFR-01` (4 gerçek katılımcılı kullanılabilirlik), `NFR-02` (10 doktor değişimi ekran kayıtlı yanıt süresi) ve `NFR-03` (klavyeyle kullanım ve odak görünürlüğü) bu betikle ölçülmemiştir ve **`Ölçülmedi`** olarak kalır.
-- Betik önce Playwright Chromium'u, kurulu değilse yerel Microsoft Edge (`msedge`) veya Chrome (`chrome`) kanalını otomatik seçer; bu çalıştırmada yerel Edge (`159.0.4402.72`) kullanılmıştır.
+- Bu kayıt Metin'in Windows bilgisayarındaki yerel çalıştırmadır; GitHub Actions (CI) tarayıcı koşusu henüz yürütülmemiştir (`Yürütülmedi`).
+- Ekran görüntüsü kanıtları `--evidence-dir` verildiğinde yerel veya CI çıktısı olarak üretilir; depoya ikili PNG dosyası eklenmemiştir.
+- `NFR-01` (kullanılabilirlik), `NFR-02` (yanıt süresi) ve `NFR-03` (klavye erişilebilirliği) bu betikle ölçülmemiştir (**Ölçülmedi**).
