@@ -1,0 +1,77 @@
+# 6. Hafta — Teslim Kaydı ve Kişisel Açıklamalar (`H6`)
+
+- **Ekip:** Grup 04 — İhsan Kart (`ihsankart1907`), Metin Efe Uğur (`metinefeugur7-wq`), Ramazan Berat Koç (`beratkoc33`)
+- **Sürüm:** 0.1 (taslak — `main` birleştirmesi ve ekip kişisel açıklamaları bekleniyor)
+- **Tarih:** `22.12.2026` (saatler Türkiye saatidir, UTC+3)
+- **Hazırlayan:** İhsan Kart (`ihsankart1907`) · **İnceleyen:** Ramazan Berat Koç (`beratkoc33`) / Metin Efe Uğur (`metinefeugur7-wq`)
+- **İlgili İş Kartı:** [#42](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/issues/42)
+- **Yardım beyanı:** yapay zekâ asistanı yardımıyla hazırlandı; İhsan okudu ve onayladı.
+
+---
+
+## 1. Teslim Sürümü Özeti
+
+| Alan | Kayıt |
+|---|---|
+| Depo | `https://github.com/metinefeugur7-wq/klinik-randevu-grup-04` |
+| H6 başlangıç sürümü | `main` `c100d1c` (`c100d1c4b21898bb62b0bca7365f6786f17568dd`, PR `#40` — H5 kapanış sürümü) |
+| Çalışma dalı | `test/h6-karar-tablosu` |
+| Ara birleşme (Plan + CI + `H6-B01`) | [PR #43](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/pull/43) → `b583b64` (`22.12.2026 13:57`, Ramazan onayı ve birleştirmesi) |
+| Gerçekleşen GitHub Actions koşuları | [Run #1 (`b583b64`)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51039933426) · [Run #2 (`1368fb2`)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51040149704) · [Run #3 (`3f20fdc`)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51040222503) — 3/3 **Başarılı** |
+| Ana H6 birleştirmesi (`test/h6-karar-tablosu` → `main`) | *PR açıldıktan ve onaylandıktan sonra SHA eklenecek* |
+
+---
+
+## 2. Görev ve Çıktı Tablosu
+
+| Bileşen | Dosyalar | Sorumlu | Commit / PR | Sonuç |
+|---|---|---|---|---|
+| H6 İş Kartı ve Dal | Issue `#42`, `test/h6-karar-tablosu` | İhsan Kart | Issue `#42` | Açıldı |
+| Test Planı | `hafta06/docs/01-test-plani.md` *(ilk ad `01-plan.md`)* | İhsan Kart | `ab4e3cd`, `b1de0fc`, kapanış commit'i | Güncellendi (inceleme bekliyor) |
+| Karar ve Bağlam Testleri | `tests/h6-helpers.cjs`, `tests/h6-decision.test.cjs`, `hafta06/docs/02-karar-tablosu.md`, `03-kural-testleri.md` | Ramazan Berat Koç | `edcd7c9`, `98073d7`, `38f4413`, `1368fb2`, `3f20fdc` | `H6-B01` sonrası **9/9 geçti** (toplam `40/40`) |
+| Bütünleşme ve Regresyon Testleri | `tests/h6-regression.test.cjs`, `hafta06/docs/04-butunlesme.md` | Ramazan Berat Koç | `edcd7c9`, `98073d7` | **16/16 geçti** (`R01–R15`, `I01`) |
+| `H6-B01` Kusur Düzeltmesi | `src/rules.js` (`cancelEligibility` `SCOPE` kontrolü) | İhsan Kart | `83a9eae` → PR `#43` (`b583b64`) | **Kapandı** (`H6-C01`, `H6-C02` geçti) |
+| Tarayıcı Doğrulaması (`file://`) | `tests/browser_smoke.py`, `hafta06/docs/05-tarayici.md` | Metin Efe Uğur | `5f2770b`, `c1cb0db`, `6b43447`, `98c13a9` | **11/11 geçti** (Windows Edge + Linux Chromium) |
+| GitHub Actions CI ve Kayıt | `.github/workflows/ci.yml`, `hafta06/docs/06-ci.md` | İhsan Kart | `ab4e3cd` → `b583b64`, kapanış commit'i | Koşu `#1–#3` **Başarılı** (Node 22); Node 24 + tarayıcı CI adımı eklendi (koşu bekleniyor) |
+| İnceleme, Teslim ve İzlenebilirlik | `hafta06/docs/07-inceleme.md`, `08-teslim.md`, `09-izlenebilirlik.md` | İhsan Kart | Kapanış commit'i | İnceleme bekliyor |
+
+---
+
+## 3. Gerçekleşen Doğrulamaların Özeti
+
+- **Otomatik Node.js testleri (`node --test tests/*.test.cjs` — 40 test):**
+  - `H6-B01` öncesi (`98073d7`): `38/40` geçti, `2` kaldı (`H6-C01`, `H6-C02` — gerçek kusur yakalandı).
+  - `H6-B01` sonrası (`b583b64` / `3f20fdc`): **40/40 geçti, 0 başarısız** (Ramazan macOS Terminal Node `v22.13.1`, İhsan Linux Node `v22.23.5` ve GitHub Actions Run `#1`, `#2`, `#3`).
+- **Tarayıcı duman ve kabul testleri (`tests/browser_smoke.py` — 11 senaryo, `file://`):**
+  - Metin Windows Edge `159.0.4402.72` (`98073d7`): **11/11 geçti, 0 konsol/sayfa hatası**.
+  - Ramazan ve İhsan Linux Playwright Chromium (`b583b64` / `3f20fdc`): **11/11 geçti, 0 konsol/sayfa hatası** (6 PNG + `summary.json` yerel kanıt üretildi).
+
+---
+
+## 4. Açık Kalanlar ve Ölçülmemiş Maddeler
+
+- **Node 24 + `browser-smoke` GitHub Actions koşusu:** `.github/workflows/ci.yml` kapanış güncellemesiyle yükseltildi; ortak dala birleştiğinde ilk kez çalışıp `06-ci.md` tablosuna işlenecek (**Henüz çalıştırılmadı**).
+- **`02`, `03`, `04` belge onayları:** Metin'in `02-karar-tablosu.md` tasarım incelemesi ve Ramazan'ın `02–04` son okuma onayı `main` birleştirmesi öncesinde tamamlanacak.
+- **`NFR-01`, `NFR-02`, `NFR-03`:** Bu haftada da gerçek katılımcı/ölçüm düzeneği kurulmadığı için **Ölçülmedi** durumundadır.
+- **`S-01–S-04`:** Açık paydaş soruları henüz karara bağlanmamıştır; yeni rol yetkisi veya ortak veritabanı kapsam dışındadır.
+- **Kişisel açıklamalar:** Metin ve Ramazan'ın 6. hafta kişisel açıklamaları aşağıya eklenecektir.
+
+---
+
+## 5. Kişisel Açıklamalar
+
+### Kişisel açıklama — İhsan Kart (`ihsankart1907` · 24118001)
+
+Bu hafta 6. hafta iş kartını (`#42`), `test/h6-karar-tablosu` dalını, test planını (`01-test-plani.md`), GitHub Actions CI iş akışını (`.github/workflows/ci.yml`) ve CI/kapanış belgelerini (`06-ci.md`, `07-inceleme.md`, `08-teslim.md`, `09-izlenebilirlik.md`) hazırladım. Ramazan'ın yazdığı `H6-C01` ve `H6-C02` bağlam testlerinin ortaya çıkardığı `H6-B01` kusurunu `src/rules.js` içindeki `cancelEligibility` işlevine doktor ve tarih kontrolü (`code: 'SCOPE'`) ekleyerek düzelttim (`83a9eae`, PR `#43`); düzeltmeden sonra 40/40 test yerelde ve GitHub Actions koşularında (`#1–#3`) geçti.
+
+Ayrıca Metin'in `tests/browser_smoke.py` betiğini ve `05-tarayici.md` kaydını Linux Chromium ortamında bağımsız çalıştırarak (`11/11`) inceledim; Ramazan'ın PR `#43` incelemesindeki üç notu (Node 24 + tarayıcı CI adımı, `01-test-plani.md` dosya adı ve test kimlikleri) kapanış güncellemesinde uyguladım. Otomatik karar testlerinin ekrandan görünmeyen bir servis kusurunu (`H6-B01`) nasıl yakaladığını somut olarak gördüm. `NFR-01–03` bu hafta ölçülmedi ve belgelerde "Ölçülmedi" olarak bırakıldı.
+
+Yardım beyanı: Yapay zekâ asistanı yardımıyla hazırlandı; İhsan okudu ve onayladı.
+
+### Kişisel açıklama — Metin Efe Uğur (`metinefeugur7-wq`)
+
+*[Metin tarafından eklenecek]*
+
+### Kişisel açıklama — Ramazan Berat Koç (`beratkoc33`)
+
+*[Ramazan tarafından eklenecek]*

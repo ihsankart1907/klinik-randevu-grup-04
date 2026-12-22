@@ -16,19 +16,47 @@ permissions:
 
 jobs:
   node-tests:
-    name: Node.js Otomatik Testler
+    name: Node.js 24 Otomatik Testler
     runs-on: ubuntu-latest
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
 
-      - name: Node.js 22 kur
+      - name: Node.js 24 kur
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "24"
 
       - name: Node sürümünü göster
         run: node -v
 
-      - name: Testleri çalıştır (tests/*.test.cjs)
-        run: node --test tests/*.test.cjs
+      - name: Otomatik testleri çalıştır (tests/*.test.cjs)
+        run: node --test --test-reporter=tap tests/*.test.cjs
+
+  browser-smoke:
+    name: Tarayıcı Duman Testleri (Chromium / file://)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Playwright ve Chromium kur
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Tarayıcı duman testlerini çalıştır (T01–T06, B07–B09, ALT02-A/B)
+        run: python tests/browser_smoke.py --evidence-dir artifacts/h6-browser
+
+      - name: Tarayıcı kanıtlarını yükle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: h6-browser-evidence
+          path: artifacts/h6-browser
+          retention-days: 14
