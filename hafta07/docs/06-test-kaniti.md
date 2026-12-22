@@ -64,6 +64,6 @@ Summary: 16/16 passed, 0 failed
 
 ## Açık kalanlar
 
-- GitHub Actions sonucu: `main` hedefli PR açıldığında kaydedilecektir (**Yürütülmedi**). Ekran görüntüleri bu koşunun çıktısından alınacaktır.
+- GitHub Actions sonucu: **Tamamlandı** — [PR #50](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/pull/50) CI koşusu ([Run 51062427581](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51062427581)) ve `main` (`45b393e`) birleşme sonrası CI koşusu ([Run 51062842648](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51062842648)) **Başarılı** (`Node.js 24` 40/40 + `Chromium` 16/16 ve kanıt çıktıları üretildi).
 - Metin'in `H7-B03` rol geçişleri ve `T02` tekrarı: **Tamamlandı** (`22.12.2026 ~15:46 TR`, `081ede8`, Windows Edge `159.0.4402.72`, `16/16` tarayıcı + `40/40` Node geçti).
 - `NFR-01–03`: **Ölçülmedi**.
