@@ -17,14 +17,16 @@ Yardım beyanı: yapay zekâ asistanı (Claude) yardımıyla hazırlandı; Ramaz
 | Tüm testler | 40 (H5: 15, H6: 25); geçen 38, kalan 2, atlanan 0 |
 | Tekrar (Ramazan'ın kendi Mac'i) | 22.12.2026, yaklaşık 13:49 (Türkiye saati) · commit `98073d7` · macOS Terminal · Node `v22.13.1` · 40 testten 38 geçti, 2 kaldı (`H6-C01`, `H6-C02`, `true !== false`), atlanan 0 · ekran görüntüleri Ramazan'dadır |
 
-## 2. Bulgu H6-B01 (açık)
+## 2. Bulgu H6-B01 (düzeltildi)
 
 - **Beklenen:** Seçili doktor veya tarih kayda ait değilken `service.cancel` isteği reddeder ve veri yazmaz (rehber, sayfa 16).
 - **Gözlenen:** C01 ve C02'de `ok` değeri `true` döndü (beklenen `false`).
 - **Neden:** `src/rules.js` içindeki `cancelEligibility` rolü, sahipliği ve durumu denetler; `c.doctorId` ile `c.date` değerlerini denetlemez.
 - **Etki:** Arayüz yalnız seçili doktor ve günün kayıtlarını listelediği için ekrandan tetiklenmesi beklenmez (bu ayrıca denenmedi); servis doğrudan çağrıldığında kayıt iptal edilir.
 - **Önerilen düzeltme:** `cancelEligibility` içinde kaydın doktoru ve tarihi bağlamla karşılaştırılmalıdır. Dönecek kod ekipçe belirlenecektir.
-- **Sorumlu:** İhsan Kart (`src/rules.js`). Düzeltmeden sonra aynı komutla tekrar sınanacaktır.
+- **Sorumlu:** İhsan Kart (`src/rules.js`).
+- **Düzeltme:** İhsan, `cancelEligibility` içine doktor ve tarih denetimini eklemiştir (`83a9eae`, PR #43, birleşme `b583b64`). Ret kodu `SCOPE` olmuştur.
+- **Tekrar sonucu:** 22.12.2026 yaklaşık 13:58 (Türkiye saati), Ramazan'ın Mac'i, macOS Terminal, commit `b583b64`, `node --test tests/*.test.cjs`: 40 testten 40 geçti, 0 kaldı, 0 atlandı (`H6-C01` ve `H6-C02` dahil). Ekran görüntüsü Ramazan'dadır. Claude'un çalışma alanında da aynı sonuç alınmıştır. Bölüm 1 ve 3, düzeltmeden önceki ilk koşuyu göstermektedir.
 
 ## 3. Çıktı (yalnız H6 karar satırları ve özet)
 
