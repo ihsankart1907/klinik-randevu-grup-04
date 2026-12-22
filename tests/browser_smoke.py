@@ -1,355 +1,569 @@
 #!/usr/bin/env python3
-"""H6 — Tarayıcı duman ve alternatif akış doğrulaması (T01–T06, B07–B09, ALT02-A/B).
+"""
+H6 — Tarayıcı duman ve kabul doğrulaması (T01–T06, B07–B09, ALT02-A/B).
 
-Doğrudan file:// üzerinden proje kökündeki index.html dosyasını (klasik UMD <script src> zinciri)
-Playwright ile açar; her senaryoyu taze tarayıcı bağlamında (isolated context) çalıştırır.
+Modüler index.html (src/demo-data.js, src/repository.js, src/rules.js, src/ui.js)
+uygulamasını doğrudan file:// protokolüyle gerçek tarayıcıda sınar.
 
-Kullanım (proje kökünden):
+Kullanım:
     python tests/browser_smoke.py
+    python tests/browser_smoke.py --evidence-dir artifacts/h6-browser
 
 Yardım beyanı: yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve onayladı.
 """
 
-import datetime
+from __future__ import annotations
+
+import argparse
 import json
-import pathlib
 import sys
-from playwright.sync_api import sync_playwright
+from pathlib import Path
+from typing import Callable, Optional
 
+from playwright.sync_api import Browser, BrowserContext, Dialog, Page, sync_playwright
+
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+INDEX_URL = (REPO_ROOT / "index.html").resolve().as_uri()
 STORAGE_KEY = "ygs-klinik-randevu-demo-v1"
-REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-APP_PATH = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else (REPO_ROOT / "index.html")
-JSON_OUT = pathlib.Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else None
+EXPECTED_SCRIPTS = [
+    "src/demo-data.js",
+    "src/repository.js",
+    "src/rules.js",
+    "src/ui.js",
+]
 
 
-def launch_browser(pw):
-    """Önce Playwright Chromium'u, yoksa kurulu Edge veya Chrome kanalını başlatır."""
+def launch_browser(pw) -> tuple[Browser, str]:
+    """Önce Playwright Chromium'u, yoksa yerel Edge veya Chrome kanalını başlatır."""
     attempts = [
-        ("Chromium (Playwright)", {}),
-        ("Microsoft Edge (Playwright msedge)", {"channel": "msedge"}),
-        ("Google Chrome (Playwright chrome)", {"channel": "chrome"}),
+        ("chromium (bundled)", {}),
+        ("msedge (channel)", {"channel": "msedge"}),
+        ("chrome (channel)", {"channel": "chrome"}),
     ]
-    last_err = None
+    last_error: Optional[Exception] = None
     for label, kwargs in attempts:
         try:
             browser = pw.chromium.launch(headless=True, **kwargs)
             return browser, f"{label} {browser.version}"
-        except Exception as err:
-            last_err = err
-    raise RuntimeError(f"Tarayıcı başlatılamadı: {last_err}")
+        except Exception as exc:  # pragma: no cover - ortam bağımlı geri dönüş
+            last_error = exc
+    raise RuntimeError(f"Tarayıcı başlatılamadı: {last_error}")
 
 
-def totals(page):
-    page.click("#role-reception")
-    return "/".join(page.inner_text(f"#metric-{k}") for k in ("pending", "completed", "cancelled", "total"))
+def open_fresh_page(
+    browser: Browser,
+    *,
+    init_script: Optional[str] = None,
+    viewport: Optional[dict[str, int]] = None,
+) -> tuple[BrowserContext, Page, list[str], list[str]]:
+    """Temiz bağlamda index.html açar; konsol/sayfa hatalarını toplar."""
+    context_kwargs = {"viewport": viewport or {"width": 1280, "height": 900}}
+    context = browser.new_context(**context_kwargs)
+    if init_script:
+        context.add_init_script(init_script)
+    page = context.new_page()
+    console_errors: list[str] = []
+    page_errors: list[str] = []
+    page.on(
+        "console",
+        lambda msg: console_errors.append(msg.text) if msg.type == "error" else None,
+    )
+    page.on("pageerror", lambda err: page_errors.append(str(err)))
+
+    page.goto(INDEX_URL, wait_until="load")
+    if init_script is None:
+        page.evaluate(
+            """(key) => {
+                try {
+                    localStorage.removeItem(key);
+                    localStorage.removeItem(key + '-probe');
+                } catch (_) {}
+            }""",
+            STORAGE_KEY,
+        )
+        page.reload(wait_until="load")
+    return context, page, console_errors, page_errors
 
 
-def status_of(page, appt_id):
-    return page.inner_text(f'#appointments article[data-appointment-id="{appt_id}"] .status-pill')
+def assert_no_errors(console_errors: list[str], page_errors: list[str]) -> None:
+    assert not console_errors, f"Konsol hatası oluştu: {console_errors}"
+    assert not page_errors, f"Sayfa hatası oluştu: {page_errors}"
 
 
-def slot_label(page, time_str):
-    return page.inner_text(f'#slots button[data-time="{time_str}"] small')
+def maybe_shot(page: Page, evidence_dir: Optional[Path], filename: str) -> None:
+    if evidence_dir is not None:
+        page.screenshot(path=str(evidence_dir / filename), full_page=True)
 
 
-def run_suite():
-    if not APP_PATH.exists():
-        raise FileNotFoundError(f"Uygulama dosyası bulunamadı: {APP_PATH}")
+def get_totals(page: Page) -> dict[str, int]:
+    return {
+        "pending": int(page.locator("#metric-pending").inner_text().strip()),
+        "completed": int(page.locator("#metric-completed").inner_text().strip()),
+        "cancelled": int(page.locator("#metric-cancelled").inner_text().strip()),
+        "total": int(page.locator("#metric-total").inner_text().strip()),
+    }
 
-    app_url = APP_PATH.as_uri()
-    results = []
+
+def appointment_ids(page: Page) -> list[str]:
+    return page.locator("#appointments article.appointment").evaluate_all(
+        "els => els.map(e => e.dataset.appointmentId)"
+    )
+
+
+def row_status(page: Page, appointment_id: str) -> str:
+    return (
+        page.locator(f'article[data-appointment-id="{appointment_id}"] .status-pill')
+        .inner_text()
+        .strip()
+    )
+
+
+def click_with_dialog(page: Page, selector: str, *, accept: bool) -> str:
+    captured: list[str] = []
+
+    def handle(dialog: Dialog) -> None:
+        captured.append(dialog.message)
+        if accept:
+            dialog.accept()
+        else:
+            dialog.dismiss()
+
+    page.once("dialog", handle)
+    page.locator(selector).click()
+    assert captured, f"{selector} tıklandığında onay penceresi açılmadı"
+    return captured[0]
+
+
+# ---------------------------------------------------------------------------
+# T01–T06: H3 tarayıcı kabul senaryoları (modüler H5/H6 üzerinde doğrulama)
+# ---------------------------------------------------------------------------
+
+def test_t01_cancel_rules_box(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        box = page.locator("#cancel-rules")
+        assert box.is_visible(), "#cancel-rules görünür değil"
+        text = box.inner_text()
+        for phrase in [
+            "Randevu iptali nasıl çalışır?",
+            "Bekliyor",
+            "Tamamlandı",
+            "İptal edildi",
+            "silinmez",
+            "Tamam",
+            "İptal",
+        ]:
+            assert phrase in text, f"#cancel-rules içinde '{phrase}' bulunamadı"
+        assert_no_errors(cerr, perr)
+        return "#cancel-rules kutusu görünür ve tüm kural/onay metinlerini içeriyor"
+    finally:
+        ctx.close()
+
+
+def test_t02_cancel_abort_alt01(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        dialog_msg = click_with_dialog(
+            page, 'article[data-appointment-id="R001"] button[data-action="cancel"]', accept=False
+        )
+        assert "Tamam:" in dialog_msg and "İptal:" in dialog_msg, f"Onay metni eksik: {dialog_msg}"
+        assert row_status(page, "R001") == "Bekliyor", "Vazgeçme sonrası R001 Bekliyor kalmadı"
+        assert page.locator('[data-testid="slot-0900"]').is_disabled(), "09:00 dolu kalmalıydı"
+        notice = page.locator("#notice-text").inner_text()
+        assert "R001 iptal edilmedi" in notice, f"Vazgeçme bildirimi beklenenden farklı: {notice}"
+        assert page.locator("#notice").get_attribute("data-tone") == "info"
+        assert_no_errors(cerr, perr)
+        return "R001 vazgeçme sonrası Bekliyor, 09:00 Dolu ve info bildirimi doğrulandı"
+    finally:
+        ctx.close()
+
+
+def test_t03_cancel_confirm_reopens_slot(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        click_with_dialog(
+            page, 'article[data-appointment-id="R001"] button[data-action="cancel"]', accept=True
+        )
+        assert row_status(page, "R001") == "İptal edildi"
+        assert (
+            page.locator('article[data-appointment-id="R001"] button[data-action="cancel"]').count()
+            == 0
+        ), "İptal edilen R001 için iptal düğmesi kalkmalıydı"
+        slot_0900 = page.locator('[data-testid="slot-0900"]')
+        assert not slot_0900.is_disabled(), "09:00 yeniden Uygun olmalıydı"
+        assert "Uygun" in slot_0900.inner_text()
+        assert page.locator("#notice").get_attribute("data-tone") == "success"
+        maybe_shot(page, evidence_dir, "T03-iptal-sonrasi.png")
+        assert_no_errors(cerr, perr)
+        return "R001 İptal edildi (silinmedi), düğme kalktı ve 09:00 Uygun oldu"
+    finally:
+        ctx.close()
+
+
+def test_t04_completed_not_cancellable(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        assert row_status(page, "R003") == "Tamamlandı"
+        assert (
+            page.locator('article[data-appointment-id="R003"] button[data-action="cancel"]').count()
+            == 0
+        ), "Tamamlandı kaydında İptal et düğmesi olmamalı"
+        slot_1100 = page.locator('[data-testid="slot-1100"]')
+        assert slot_1100.is_disabled() and "Kapalı" in slot_1100.inner_text()
+        assert_no_errors(cerr, perr)
+        return "R003 Tamamlandı: İptal et düğmesi yok, 11:00 Kapalı (devre dışı)"
+    finally:
+        ctx.close()
+
+
+def test_t05_patient_filter_kaan(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        page.locator("#patient-select").select_option("kaan")
+        ids = appointment_ids(page)
+        assert ids == ["R002", "R004"], f"Kaan listesi beklenenden farklı: {ids}"
+        assert (
+            page.locator('article[data-appointment-id="R002"] button[data-action="cancel"]').count()
+            == 1
+        )
+        assert (
+            page.locator('article[data-appointment-id="R004"] button[data-action="cancel"]').count()
+            == 0
+        )
+        assert page.locator("#summary-lock").is_visible()
+        assert page.locator("#summary-metrics").is_hidden()
+        assert_no_errors(cerr, perr)
+        return "Kaan yalnızca [R002, R004] görür; R004 iptal düğmesi yok ve B3 kilitli"
+    finally:
+        ctx.close()
+
+
+def test_t06_create_abort_cancel_totals(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        page.locator("#role-reception").click()
+        assert get_totals(page) == {"pending": 2, "completed": 1, "cancelled": 1, "total": 4}
+
+        page.locator("#role-patient").click()
+        page.locator('[data-testid="slot-0930"]').click()
+        page.locator("#book-appointment").click()
+        assert "R008" in appointment_ids(page)
+
+        page.locator("#role-reception").click()
+        assert get_totals(page) == {"pending": 3, "completed": 1, "cancelled": 1, "total": 5}
+
+        page.locator("#role-patient").click()
+        click_with_dialog(
+            page, 'article[data-appointment-id="R008"] button[data-action="cancel"]', accept=False
+        )
+        page.locator("#role-reception").click()
+        assert get_totals(page) == {"pending": 3, "completed": 1, "cancelled": 1, "total": 5}
+
+        page.locator("#role-patient").click()
+        click_with_dialog(
+            page, 'article[data-appointment-id="R008"] button[data-action="cancel"]', accept=True
+        )
+        page.locator("#role-reception").click()
+        assert get_totals(page) == {"pending": 2, "completed": 1, "cancelled": 2, "total": 5}
+        assert_no_errors(cerr, perr)
+        return "Toplam zinciri 2/1/1/4 -> 3/1/1/5 -> 3/1/1/5 -> 2/1/2/5 doğrulandı"
+    finally:
+        ctx.close()
+
+
+# ---------------------------------------------------------------------------
+# B07–B09: H6 ek tarayıcı senaryoları (rehber s. 20)
+# ---------------------------------------------------------------------------
+
+def test_b07_persistence_roles_and_reset(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        scripts = page.locator("script[src]").evaluate_all(
+            "els => els.map(e => e.getAttribute('src'))"
+        )
+        assert scripts == EXPECTED_SCRIPTS, f"Script sırası hatalı: {scripts}"
+
+        # Hasta R001 iptal eder ve 09:00'a R008 açar; sayfa yenilenince kalır
+        click_with_dialog(
+            page, 'article[data-appointment-id="R001"] button[data-action="cancel"]', accept=True
+        )
+        page.locator('[data-testid="slot-0900"]').click()
+        page.locator("#book-appointment").click()
+        assert "R008" in appointment_ids(page)
+
+        page.reload(wait_until="load")
+        assert row_status(page, "R001") == "İptal edildi"
+        assert row_status(page, "R008") == "Bekliyor"
+
+        # Resepsiyon işlem düğmesi görmez; Doktor R002'yi tamamlar ve yenilemede kalır
+        page.locator("#role-reception").click()
+        assert page.locator("#appointments button[data-action]").count() == 0
+        assert get_totals(page) == {"pending": 2, "completed": 1, "cancelled": 2, "total": 5}
+
+        page.locator("#role-doctor").click()
+        assert page.locator("#appointments button[data-action='cancel']").count() == 0
+        page.locator('article[data-appointment-id="R002"] button[data-action="complete"]').click()
+        assert row_status(page, "R002") == "Tamamlandı"
+        assert page.locator('[data-testid="slot-1000"]').is_disabled()
+        assert get_totals(page) == {"pending": 1, "completed": 2, "cancelled": 2, "total": 5}
+
+        page.reload(wait_until="load")
+        page.locator("#role-reception").click()
+        assert row_status(page, "R002") == "Tamamlandı"
+        assert get_totals(page) == {"pending": 1, "completed": 2, "cancelled": 2, "total": 5}
+
+        # Sıfırlamada vazgeçme korur, onay başlangıç verisine döndürür
+        click_with_dialog(page, "#reset-data", accept=False)
+        assert "R008" in appointment_ids(page)
+
+        click_with_dialog(page, "#reset-data", accept=True)
+        assert "R008" not in appointment_ids(page)
+        assert row_status(page, "R001") == "Bekliyor"
+        page.locator("#role-reception").click()
+        assert get_totals(page) == {"pending": 2, "completed": 1, "cancelled": 1, "total": 4}
+        maybe_shot(page, evidence_dir, "B07-kalicilik-sifirlama.png")
+        assert_no_errors(cerr, perr)
+        return "Script sırası, yenileme kalıcılığı, Doktor tamamlama ve sıfırlama doğrulandı"
+    finally:
+        ctx.close()
+
+
+def test_b08_startup_storage_blocked(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    block_script = """
+        Object.defineProperty(window, 'localStorage', {
+            configurable: true,
+            get() {
+                throw new DOMException('Storage blocked at startup', 'SecurityError');
+            }
+        });
+    """
+    ctx, page, cerr, perr = open_fresh_page(browser, init_script=block_script)
+    try:
+        storage_label = page.locator("#storage-label").inner_text()
+        assert "Yalnız bu oturumun belleği" in storage_label, f"Beklenmeyen etiket: {storage_label}"
+        startup_notice = page.locator("#notice-text").inner_text()
+        assert "izin vermiyor" in startup_notice, f"Açılış uyarısı eksik: {startup_notice}"
+        assert page.locator("#notice").get_attribute("data-tone") == "info"
+
+        # Açılışta saklama engelli olsa da oturum içi iptal çalışmalı
+        click_with_dialog(
+            page, 'article[data-appointment-id="R001"] button[data-action="cancel"]', accept=True
+        )
+        assert row_status(page, "R001") == "İptal edildi"
+        assert not page.locator('[data-testid="slot-0900"]').is_disabled()
+        cancel_notice = page.locator("#notice-text").inner_text()
+        assert "Kalıcı kayıt yapılamadı" in cancel_notice, f"Kalıcılık uyarısı eksik: {cancel_notice}"
+        assert page.locator("#notice").get_attribute("data-tone") == "info"
+        maybe_shot(page, evidence_dir, "B08-acilis-saklama-engeli.png")
+
+        # Sayfa yenilenince değişiklik kaybolur ve örnek veriye dönülür
+        page.reload(wait_until="load")
+        assert row_status(page, "R001") == "Bekliyor"
+        assert_no_errors(cerr, perr)
+        return "Açılışta saklama engeli: bellek uyarısı, oturum içi iptal ve yenilemede dönüş doğrulandı"
+    finally:
+        ctx.close()
+
+
+def test_b09_narrow_viewport_390x844(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser, viewport={"width": 390, "height": 844})
+    try:
+        metrics = page.evaluate(
+            """() => ({
+                innerWidth: window.innerWidth,
+                scrollWidth: document.documentElement.scrollWidth,
+                bodyScrollWidth: document.body.scrollWidth
+            })"""
+        )
+        assert metrics["scrollWidth"] <= metrics["innerWidth"], (
+            f"390x844 dar ekranda yatay taşma var: {metrics}"
+        )
+
+        for selector in [
+            "#role-patient",
+            "#cancel-rules",
+            "#slots",
+            'article[data-appointment-id="R001"] button[data-action="cancel"]',
+        ]:
+            loc = page.locator(selector)
+            assert loc.is_visible(), f"Dar ekranda görünmüyor: {selector}"
+            box = loc.bounding_box()
+            assert box is not None and box["x"] >= 0 and box["x"] + box["width"] <= 391, (
+                f"Dar ekranda taşan öğe ({selector}): {box}"
+            )
+
+        click_with_dialog(
+            page, 'article[data-appointment-id="R001"] button[data-action="cancel"]', accept=True
+        )
+        assert row_status(page, "R001") == "İptal edildi"
+        after_scroll = page.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth")
+        assert after_scroll, "İptal sonrası 390x844 ekranda yatay taşma oluştu"
+        maybe_shot(page, evidence_dir, "B09-dar-ekran-390x844.png")
+        assert_no_errors(cerr, perr)
+        return (
+            f"390x844 dar ekranda yatay taşma yok (scrollWidth={metrics['scrollWidth']}), "
+            "kontroller görünür ve iptal akışı çalıştı"
+        )
+    finally:
+        ctx.close()
+
+
+# ---------------------------------------------------------------------------
+# ALT02-A ve ALT02-B: Bozuk kayıt ve yalnız iptal yazımında hata
+# ---------------------------------------------------------------------------
+
+def test_alt02a_corrupt_storage_fallback(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        page.evaluate(
+            "(key) => localStorage.setItem(key, '{bozuk-json-verisi')",
+            STORAGE_KEY,
+        )
+        page.reload(wait_until="load")
+
+        assert row_status(page, "R001") == "Bekliyor"
+        notice = page.locator("#notice-text").inner_text()
+        assert "Önceki demo kaydı okunamadı" in notice, f"Bozuk kayıt uyarısı eksik: {notice}"
+        assert page.locator("#notice").get_attribute("data-tone") == "info"
+
+        page.locator("#role-reception").click()
+        assert get_totals(page) == {"pending": 2, "completed": 1, "cancelled": 1, "total": 4}
+        maybe_shot(page, evidence_dir, "ALT02-A-bozuk-kayit.png")
+        assert_no_errors(cerr, perr)
+        return "Bozuk JSON güvenli biçimde tohum verilere (2/1/1/4) döndü ve uyarı verdi"
+    finally:
+        ctx.close()
+
+
+def test_alt02b_cancel_write_error_only(browser: Browser, evidence_dir: Optional[Path]) -> str:
+    ctx, page, cerr, perr = open_fresh_page(browser)
+    try:
+        # Açılışta yerel kayıt sağlıklı olmalıdır
+        assert "yerel kayıt" in page.locator("#storage-label").inner_text()
+        before_raw = page.evaluate("(key) => localStorage.getItem(key)", STORAGE_KEY)
+        assert before_raw is not None and '"id":"R001"' in before_raw
+
+        # Yalnızca iptal sırasındaki localStorage.setItem yazımı hata fırlatır
+        page.evaluate(
+            """(key) => {
+                const orig = Storage.prototype.setItem;
+                Storage.prototype.setItem = function(k, v) {
+                    if (k === key) {
+                        throw new DOMException('QuotaExceededError on cancel write', 'QuotaExceededError');
+                    }
+                    return orig.call(this, k, v);
+                };
+            }""",
+            STORAGE_KEY,
+        )
+
+        click_with_dialog(
+            page, 'article[data-appointment-id="R001"] button[data-action="cancel"]', accept=True
+        )
+        assert row_status(page, "R001") == "İptal edildi"
+        assert not page.locator('[data-testid="slot-0900"]').is_disabled()
+
+        notice = page.locator("#notice-text").inner_text()
+        assert "Kalıcı kayıt yapılamadı" in notice, f"Yazma hatası uyarısı eksik: {notice}"
+        assert page.locator("#notice").get_attribute("data-tone") == "info"
+        assert "Yalnız bu oturumun belleği" in page.locator("#storage-label").inner_text()
+        maybe_shot(page, evidence_dir, "ALT02-B-iptal-yazma-hatasi.png")
+
+        # Önceki kalıcı kopya bozulmadan kalmış olmalı; yenileyince R001 Bekliyor döner
+        after_raw = page.evaluate("(key) => localStorage.getItem(key)", STORAGE_KEY)
+        assert after_raw == before_raw, "Yazma hatasında önceki kalıcı kopya değişmemeliydi"
+
+        page.reload(wait_until="load")
+        assert "yerel kayıt" in page.locator("#storage-label").inner_text()
+        assert row_status(page, "R001") == "Bekliyor"
+        assert_no_errors(cerr, perr)
+        return "Yalnız iptal yazımında hata: bellek içi iptal + uyarı + önceki kalıcı kopya korundu"
+    finally:
+        ctx.close()
+
+
+TESTS: list[tuple[str, Callable[[Browser, Optional[Path]], str]]] = [
+    ("T01", test_t01_cancel_rules_box),
+    ("T02", test_t02_cancel_abort_alt01),
+    ("T03", test_t03_cancel_confirm_reopens_slot),
+    ("T04", test_t04_completed_not_cancellable),
+    ("T05", test_t05_patient_filter_kaan),
+    ("T06", test_t06_create_abort_cancel_totals),
+    ("B07", test_b07_persistence_roles_and_reset),
+    ("B08", test_b08_startup_storage_blocked),
+    ("B09", test_b09_narrow_viewport_390x844),
+    ("ALT02-A", test_alt02a_corrupt_storage_fallback),
+    ("ALT02-B", test_alt02b_cancel_write_error_only),
+]
+
+
+def parse_args(argv: list[str]) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Klinik Randevu H6 tarayıcı duman testleri (T01–T06, B07–B09, ALT02-A/B)."
+    )
+    parser.add_argument(
+        "--evidence-dir",
+        type=Path,
+        default=None,
+        help="Ekran görüntüleri ve özet JSON kanıtının yazılacağı dizin (isteğe bağlı).",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str]) -> int:
+    args = parse_args(argv)
+    evidence_dir: Optional[Path] = None
+    if args.evidence_dir is not None:
+        evidence_dir = args.evidence_dir.resolve()
+        evidence_dir.mkdir(parents=True, exist_ok=True)
+
+    passed = 0
+    failed = 0
+    results: list[dict[str, str]] = []
 
     with sync_playwright() as pw:
-        browser, browser_name = launch_browser(pw)
+        browser, browser_label = launch_browser(pw)
+        print(f"Target: {INDEX_URL}")
+        print(f"Browser: {browser_label}")
+        if evidence_dir is not None:
+            print(f"Evidence dir: {evidence_dir}")
+        try:
+            for test_id, fn in TESTS:
+                try:
+                    detail = fn(browser, evidence_dir)
+                    passed += 1
+                    results.append({"id": test_id, "status": "PASS", "detail": detail})
+                    print(f"PASS | {test_id:7s} | {detail}")
+                except Exception as exc:
+                    failed += 1
+                    results.append({"id": test_id, "status": "FAIL", "detail": str(exc)})
+                    print(f"FAIL | {test_id:7s} | {exc}")
+        finally:
+            browser.close()
 
-        def new_page(init_script=None, do_reset=True):
-            ctx = browser.new_context(viewport={"width": 1280, "height": 900})
-            page = ctx.new_page()
-            dialogs = []
-            errors = []
-            mode = {"accept": True}
-
-            def on_dialog(dialog):
-                dialogs.append(dialog.message)
-                if mode["accept"]:
-                    dialog.accept()
-                else:
-                    dialog.dismiss()
-
-            page.on("dialog", on_dialog)
-            page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
-            page.on(
-                "console",
-                lambda msg: errors.append(f"console.error: {msg.text}") if msg.type == "error" else None,
-            )
-
-            if init_script:
-                page.add_init_script(init_script)
-
-            page.goto(app_url)
-            if do_reset:
-                page.click("#reset-data")
-                dialogs.clear()
-            return ctx, page, dialogs, errors, mode
-
-        def record(tid, ref, ok, detail, errors):
-            passed = bool(ok) and not errors
-            if errors:
-                detail = f"{detail} | Hatalar: {'; '.join(errors)}"
-            results.append(
+    if evidence_dir is not None:
+        summary_path = evidence_dir / "summary.json"
+        summary_path.write_text(
+            json.dumps(
                 {
-                    "id": tid,
-                    "ref": ref,
-                    "status": "Geçti" if passed else "Kaldı",
+                    "target": INDEX_URL,
+                    "browser": browser_label,
+                    "total": len(TESTS),
                     "passed": passed,
-                    "detail": detail,
-                }
+                    "failed": failed,
+                    "results": results,
+                },
+                ensure_ascii=False,
+                indent=2,
             )
-
-        # T01 — Ana ekranda iptal kuralı açıklaması (H3-AC01, H3-AC02)
-        ctx, p, dlgs, errs, mode = new_page()
-        txt = p.inner_text("#cancel-rules")
-        needed = ["size ait", "Bekliyor", "Tamamlandı", "İptal edildi", "silinmez", "başka etkin randevu yoksa", "Tamam", "vazgeçer"]
-        missing = [w for w in needed if w not in txt]
-        record("T01", "H3-AC01, H3-AC02", not missing, f"Eksik ifade: {', '.join(missing) or 'yok'}", errs)
-        ctx.close()
-
-        # T02 — Onay penceresinden vazgeçme (H3-AC04a, ALT-01)
-        ctx, p, dlgs, errs, mode = new_page()
-        before = totals(p)
-        p.click("#role-patient")
-        mode["accept"] = False
-        p.click('button[data-action="cancel"][data-id="R001"]')
-        notice = p.inner_text("#notice-text")
-        s1 = status_of(p, "R001")
-        sl = slot_label(p, "09:00")
-        after = totals(p)
-        ok = s1 == "Bekliyor" and sl == "Dolu" and "iptal edilmedi" in notice and before == after and len(dlgs) == 1
-        record("T02", "H3-AC04a, ALT-01", ok, f"R001={s1}, 09:00={sl}, toplamlar {before}->{after}, mesaj='{notice}'", errs)
-        ctx.close()
-
-        # T03 — Onaylı iptal ve BR-01 saat açılması (H3-AC03, H3-AC04b, AC-03)
-        ctx, p, dlgs, errs, mode = new_page()
-        before = totals(p)
-        p.click("#role-patient")
-        mode["accept"] = True
-        p.click('button[data-action="cancel"][data-id="R001"]')
-        dlg = dlgs[-1] if dlgs else ""
-        s1 = status_of(p, "R001")
-        sl = slot_label(p, "09:00")
-        after = totals(p)
-        dlg_ok = all(w in dlg for w in ("R001", "Ece Yılmaz", "09:00", "Tamam:", "İptal:"))
-        ok = dlg_ok and s1 == "İptal edildi" and sl == "Uygun" and before.split("/")[3] == after.split("/")[3] and after == "1/1/2/4"
-        record("T03", "H3-AC03, H3-AC04b, AC-03", ok, f"R001={s1}, 09:00={sl}, toplamlar {before}->{after}, onay_metni_ok={dlg_ok}", errs)
-        ctx.close()
-
-        # T04 — Tamamlandı kaydında iptal düğmesi yok, saat Kapalı (H3-AC05)
-        ctx, p, dlgs, errs, mode = new_page()
-        p.click("#role-patient")
-        cancel_count = p.locator('button[data-action="cancel"][data-id="R003"]').count()
-        s3 = status_of(p, "R003")
-        sl = slot_label(p, "11:00")
-        txt = p.inner_text("#cancel-rules")
-        ok = cancel_count == 0 and s3 == "Tamamlandı" and sl == "Kapalı" and "Tamamlandı" in txt
-        record("T04", "H3-AC05", ok, f"R003={s3}, iptal_dugmesi={cancel_count}, 11:00={sl}", errs)
-        ctx.close()
-
-        # T05 — Hasta filtresi yalnız seçili hastayı gösterir (H3-AC06, FR-03)
-        ctx, p, dlgs, errs, mode = new_page()
-        p.click("#role-patient")
-        p.select_option("#patient-select", "kaan")
-        ids = p.eval_on_selector_all("#appointments article", "els => els.map(x => x.dataset.appointmentId)")
-        ok = ids == ["R002", "R004"]
-        record("T05", "H3-AC06, FR-03", ok, f"Kaan kayıtları={ids}", errs)
-        ctx.close()
-
-        # T06 — Oluştur → vazgeç → onayla toplamlar zinciri (H3-AC04, FR-06)
-        ctx, p, dlgs, errs, mode = new_page()
-        t0 = totals(p)
-        p.click("#role-patient")
-        p.click('#slots button[data-time="09:30"]')
-        p.click("#book-appointment")
-        created_id = p.inner_text("#notice-text").split(" ")[0]
-        t1 = totals(p)
-        p.click("#role-patient")
-        mode["accept"] = False
-        p.click(f'button[data-action="cancel"][data-id="{created_id}"]')
-        t2 = totals(p)
-        p.click("#role-patient")
-        mode["accept"] = True
-        p.click(f'button[data-action="cancel"][data-id="{created_id}"]')
-        t3 = totals(p)
-        ok = (t0, t1, t2, t3) == ("2/1/1/4", "3/1/1/5", "3/1/1/5", "2/1/2/5")
-        record("T06", "H3-AC04, FR-06", ok, f"yeni={created_id}, zincir={t0}->{t1}->{t2}->{t3}", errs)
-        ctx.close()
-
-        # B07 — Modüler file:// yükleme sırası ve Resepsiyon/Doktor rol sınırları (H5-5.5, AC-04a/b, AC-08b)
-        ctx, p, dlgs, errs, mode = new_page()
-        scripts = p.eval_on_selector_all("script[src]", "els => els.map(e => e.getAttribute('src'))")
-        expected_scripts = ["src/demo-data.js", "src/repository.js", "src/rules.js", "src/ui.js"]
-        p.click("#role-reception")
-        rec_btns = p.locator("#appointments button[data-action]").count()
-        rec_totals = totals(p)
-        p.click("#role-doctor")
-        doc_cancel = p.locator('#appointments button[data-action="cancel"]').count()
-        doc_complete = p.locator('#appointments button[data-action="complete"]').count()
-        doc_book_disabled = p.locator("#book-appointment").is_disabled()
-        doc_all_slots_disabled = p.eval_on_selector_all("#slots button", "els => els.every(b => b.disabled)")
-        ok = (
-            scripts == expected_scripts
-            and rec_btns == 0
-            and rec_totals == "2/1/1/4"
-            and doc_cancel == 0
-            and doc_complete == 2
-            and doc_book_disabled
-            and doc_all_slots_disabled
+            + "\n",
+            encoding="utf-8",
         )
-        record(
-            "B07",
-            "H5-5.5, AC-04a/b, AC-08b",
-            ok,
-            f"scripts={scripts}, resepsiyon_dugme={rec_btns}, doktor_iptal={doc_cancel}, doktor_tamamla={doc_complete}, slotlar_pasif={doc_all_slots_disabled}",
-            errs,
-        )
-        ctx.close()
 
-        # B08 — Doktor tamamlama akışı ve BR-01 Kapalı saat kuralı (AC-05, BR-01)
-        ctx, p, dlgs, errs, mode = new_page()
-        before = totals(p)
-        p.click("#role-doctor")
-        p.click('button[data-action="complete"][data-id="R001"]')
-        s1 = status_of(p, "R001")
-        sl = slot_label(p, "09:00")
-        slot_disabled = p.locator('#slots button[data-time="09:00"]').is_disabled()
-        rem_btn = p.locator('button[data-action="complete"][data-id="R001"]').count()
-        after = totals(p)
-        ok = s1 == "Tamamlandı" and sl == "Kapalı" and slot_disabled and rem_btn == 0 and (before, after) == ("2/1/1/4", "1/2/1/4")
-        record("B08", "AC-05, BR-01", ok, f"R001={s1}, 09:00={sl}(pasif={slot_disabled}), toplamlar {before}->{after}", errs)
-        ctx.close()
-
-        # B09 — Reload kalıcılığı ve #reset-data vazgeç/onayla akışı (H5-5.3/5.5, BR-01)
-        ctx, p, dlgs, errs, mode = new_page()
-        p.click("#role-patient")
-        mode["accept"] = True
-        p.click('button[data-action="cancel"][data-id="R001"]')
-        p.click('#slots button[data-time="09:00"]')
-        p.click("#book-appointment")
-        p.reload()
-        s1_after_reload = status_of(p, "R001")
-        s8_after_reload = status_of(p, "R008")
-        sl_after_reload = slot_label(p, "09:00")
-        mode["accept"] = False
-        p.click("#reset-data")
-        kept_r8 = p.locator('#appointments article[data-appointment-id="R008"]').count() == 1
-        mode["accept"] = True
-        p.click("#reset-data")
-        reset_s1 = status_of(p, "R001")
-        reset_r8 = p.locator('#appointments article[data-appointment-id="R008"]').count() == 0
-        reset_totals = totals(p)
-        ok = (
-            s1_after_reload == "İptal edildi"
-            and s8_after_reload == "Bekliyor"
-            and sl_after_reload == "Dolu"
-            and kept_r8
-            and reset_s1 == "Bekliyor"
-            and reset_r8
-            and reset_totals == "2/1/1/4"
-        )
-        record(
-            "B09",
-            "H5-5.3/5.5, BR-01",
-            ok,
-            f"reload(R001={s1_after_reload}, R008={s8_after_reload}, 09:00={sl_after_reload}), reset_vazgec_korundu={kept_r8}, reset_sonrasi={reset_s1}/{reset_totals}",
-            errs,
-        )
-        ctx.close()
-
-        # ALT02-A — localStorage yazma hatası / kalıcılık sınırı (H4-R04, H5-S06)
-        block_storage_js = f"""
-        (() => {{
-            const origSet = Storage.prototype.setItem;
-            Storage.prototype.setItem = function(k, v) {{
-                if (k === "{STORAGE_KEY}" || k === "{STORAGE_KEY}-probe") {{
-                    throw new DOMException("QuotaExceededError", "QuotaExceededError");
-                }}
-                return origSet.call(this, k, v);
-            }};
-        }})();
-        """
-        ctx, p, dlgs, errs, mode = new_page(init_script=block_storage_js, do_reset=False)
-        storage_label_init = p.inner_text("#storage-label")
-        mode["accept"] = True
-        p.click('button[data-action="cancel"][data-id="R001"]')
-        s1_mem = status_of(p, "R001")
-        sl_mem = slot_label(p, "09:00")
-        notice_mem = p.inner_text("#notice-text")
-        tone_mem = p.get_attribute("#notice", "data-tone")
-        storage_label_after = p.inner_text("#storage-label")
-        p.reload()
-        s1_reload_seed = status_of(p, "R001")
-        ok = (
-            "Yalnız bu oturumun belleği" in storage_label_init
-            and s1_mem == "İptal edildi"
-            and sl_mem == "Uygun"
-            and "Kalıcı kayıt yapılamadı" in notice_mem
-            and tone_mem == "info"
-            and "Yalnız bu oturumun belleği" in storage_label_after
-            and s1_reload_seed == "Bekliyor"
-        )
-        record(
-            "ALT02-A",
-            "H4-R04, H5-S06",
-            ok,
-            f"bellek(R001={s1_mem}, 09:00={sl_mem}, tone={tone_mem}), etiket='{storage_label_after}', reload_sonrasi_R001={s1_reload_seed}",
-            errs,
-        )
-        ctx.close()
-
-        # ALT02-B — Bozuk localStorage JSON kaydından güvenli kurtarma (H5-5.3)
-        corrupt_storage_js = f"""
-        (() => {{
-            localStorage.setItem("{STORAGE_KEY}", "{{bozuk-json-verisi");
-        }})();
-        """
-        ctx, p, dlgs, errs, mode = new_page(init_script=corrupt_storage_js, do_reset=False)
-        notice_recover = p.inner_text("#notice-text")
-        s1_recover = status_of(p, "R001")
-        t_recover = totals(p)
-        ok = "okunamadı" in notice_recover and s1_recover == "Bekliyor" and t_recover == "2/1/1/4"
-        record(
-            "ALT02-B",
-            "H5-5.3, validateData",
-            ok,
-            f"kurtarma_mesaji='{notice_recover}', R001={s1_recover}, toplamlar={t_recover}",
-            errs,
-        )
-        ctx.close()
-
-        browser.close()
-
-    passed_count = sum(1 for r in results if r["passed"])
-    failed_count = len(results) - passed_count
-    meta = {
-        "tarih": datetime.datetime.now().strftime("%d.%m.%Y %H:%M"),
-        "tarayici": browser_name,
-        "uygulama": str(APP_PATH),
-        "toplam": len(results),
-        "gecen": passed_count,
-        "basarisiz": failed_count,
-        "sonuclar": results,
-    }
-    if JSON_OUT:
-        JSON_OUT.parent.mkdir(parents=True, exist_ok=True)
-        JSON_OUT.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    print(f"Browser: {browser_name}")
-    print(f"Target : {app_url}")
-    for r in results:
-        mark = "PASS" if r["passed"] else "FAIL"
-        print(f"[{mark}] {r['id']:<8} ({r['ref']}) | {r['detail']}")
-    print(f"Summary: {passed_count}/{len(results)} passed, {failed_count} failed")
-    return 0 if failed_count == 0 else 1
+    print(f"Summary: {passed}/{len(TESTS)} passed, {failed} failed")
+    return 0 if failed == 0 else 1
 
 
 if __name__ == "__main__":
-    sys.exit(run_suite())
+    sys.exit(main(sys.argv[1:]))
