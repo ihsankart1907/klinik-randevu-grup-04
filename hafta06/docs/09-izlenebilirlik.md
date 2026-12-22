@@ -21,7 +21,7 @@
 | **FR-06** Yetkili günlük toplamlar | `src/rules.js` (`view`), `src/ui.js` (`renderSummary`) | `H5-S05`, `H6-R08`, `H6-R09`, `H6-I01` | `T05`, `T06`, `B07` | `04-butunlesme.md`, `05-tarayici.md` | Geçti |
 | **H4-MK-01 / Veri erişimi ve kalıcılık** (savunmacı kopyalama, yenileme, bozuk veri, yazma hatası, sıfırlama) | `src/demo-data.js`, `src/repository.js` (`createRepository`), `src/ui.js` (`renderStorage`, `persistenceSuffix`) | `H5-S02`, `H5-S06`, `H6-R01–R03`, `H6-R05–R07`, `H6-R15` | `B07`, `B08`, `ALT02-A`, `ALT02-B` | `04-butunlesme.md`, `05-tarayici.md`, `06-ci.md` | Geçti |
 | **Dar ekran görünümü (390×844)** | `index.html` (`@media` kuralları) | — | `B09` | `05-tarayici.md` | Geçti |
-| **Sürekli Entegrasyon (CI)** | `.github/workflows/ci.yml` | Tüm `tests/*.test.cjs` (`40`) | `tests/browser_smoke.py` (`11`, yeni eklenen CI işi) | `06-ci.md` (Run `#1–#3` Node 22 başarılı; Node 24 + tarayıcı koşusu bekleniyor) | Kısmen doğrulandı (yeni iş bekleniyor) |
+| **Sürekli Entegrasyon (CI)** | `.github/workflows/ci.yml` | Tüm `tests/*.test.cjs` (`40`) | `tests/browser_smoke.py` (`11`, CI `browser-smoke` işi) | `06-ci.md` (Run `#1–#3` Node 22 ve Run `#4` Node 24 + Chromium başarılı) | Geçti (`4/4` koşu) |
 
 ---
 

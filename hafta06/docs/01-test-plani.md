@@ -53,6 +53,6 @@
 | Öğe | Durum |
 |---|---|
 | `tests/h5-smoke.test.cjs` (8) + `tests/h5-dk.test.cjs` (7) + `tests/h6-decision.test.cjs` (9) + `tests/h6-regression.test.cjs` (16) | `H6-B01` düzeltmesi (`83a9eae`, PR `#43` birleşmesi `b583b64`) sonrası **40/40 geçti** (yerel + GitHub Actions `#1–#3`) |
-| `tests/browser_smoke.py` (`T01–T06`, `B07–B09`, `ALT02-A/B`) | **11/11 geçti** (Metin Windows Edge + Ramazan/İhsan Linux Chromium) |
-| GitHub Actions (`.github/workflows/ci.yml`) | Koşu `#1` (`b583b64`), `#2` (`1368fb2`), `#3` (`3f20fdc`) Node 22 ile **Başarılı**; Node 24 + tarayıcı adımı bu güncellemede eklendi (birleşme sonrası CI koşusu bekleniyor) |
+| `tests/browser_smoke.py` (`T01–T06`, `B07–B09`, `ALT02-A/B`) | **11/11 geçti** (Metin Windows Edge; Claude ve İhsan adına Linux çalışma alanlarında Chromium; Ramazan kendi Mac'inde yalnız Node testlerini çalıştırdı) |
+| GitHub Actions (`.github/workflows/ci.yml`) | Koşu `#1` (`b583b64`), `#2` (`1368fb2`), `#3` (`3f20fdc`) Node 22 ile **Başarılı**; Koşu `#4` (`b9184e3`) Node 24 + Playwright Chromium ile **Başarılı** |
 | `NFR-01–NFR-03` | **Ölçülmedi** |

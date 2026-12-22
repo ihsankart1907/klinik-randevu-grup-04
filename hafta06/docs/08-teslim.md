@@ -17,7 +17,7 @@
 | H6 başlangıç sürümü | `main` `c100d1c` (`c100d1c4b21898bb62b0bca7365f6786f17568dd`, PR `#40` — H5 kapanış sürümü) |
 | Çalışma dalı | `test/h6-karar-tablosu` |
 | Ara birleşme (Plan + CI + `H6-B01`) | [PR #43](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/pull/43) → `b583b64` (`22.12.2026 13:57`, Ramazan onayı ve birleştirmesi) |
-| Gerçekleşen GitHub Actions koşuları | [Run #1 (`b583b64`)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51039933426) · [Run #2 (`1368fb2`)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51040149704) · [Run #3 (`3f20fdc`)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51040222503) — 3/3 **Başarılı** |
+| Gerçekleşen GitHub Actions koşuları | [Run #1 (`b583b64`)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51039933426) · [Run #2 (`1368fb2`)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51040149704) · [Run #3 (`3f20fdc`)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51040222503) · [Run #4 (`b9184e3`, Node 24 + Chromium)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51041160986) — 4/4 **Başarılı** |
 | Ana H6 birleştirmesi (`test/h6-karar-tablosu` → `main`) | *PR açıldıktan ve onaylandıktan sonra SHA eklenecek* |
 
 ---
@@ -27,31 +27,31 @@
 | Bileşen | Dosyalar | Sorumlu | Commit / PR | Sonuç |
 |---|---|---|---|---|
 | H6 İş Kartı ve Dal | Issue `#42`, `test/h6-karar-tablosu` | İhsan Kart | Issue `#42` | Açıldı |
-| Test Planı | `hafta06/docs/01-test-plani.md` *(ilk ad `01-plan.md`)* | İhsan Kart | `ab4e3cd`, `b1de0fc`, kapanış commit'i | Güncellendi (inceleme bekliyor) |
-| Karar ve Bağlam Testleri | `tests/h6-helpers.cjs`, `tests/h6-decision.test.cjs`, `hafta06/docs/02-karar-tablosu.md`, `03-kural-testleri.md` | Ramazan Berat Koç | `edcd7c9`, `98073d7`, `38f4413`, `1368fb2`, `3f20fdc` | `H6-B01` sonrası **9/9 geçti** (toplam `40/40`) |
-| Bütünleşme ve Regresyon Testleri | `tests/h6-regression.test.cjs`, `hafta06/docs/04-butunlesme.md` | Ramazan Berat Koç | `edcd7c9`, `98073d7` | **16/16 geçti** (`R01–R15`, `I01`) |
+| Test Planı | `hafta06/docs/01-test-plani.md` *(ilk ad `01-plan.md`)* | İhsan Kart | `ab4e3cd`, `b1de0fc`, PR `#44` | Güncellendi (inceleme bekliyor) |
+| Karar ve Bağlam Testleri | `tests/h6-helpers.cjs`, `tests/h6-decision.test.cjs`, `hafta06/docs/02-karar-tablosu.md`, `03-kural-testleri.md` | Ramazan Berat Koç | `edcd7c9`, `98073d7`, `38f4413`, `1368fb2`, `3f20fdc` | `H6-B01` sonrası **9/9 geçti** (toplam `40/40`; Metin [Issue `#42`](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/issues/42#issuecomment-7948188824)'de onayladı) |
+| Bütünleşme ve Regresyon Testleri | `tests/h6-regression.test.cjs`, `hafta06/docs/04-butunlesme.md` | Ramazan Berat Koç | `edcd7c9`, `98073d7` | **16/16 geçti** (`R01–R15`, `I01`; Metin [Issue `#42`](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/issues/42#issuecomment-7948188824)'de onayladı) |
 | `H6-B01` Kusur Düzeltmesi | `src/rules.js` (`cancelEligibility` `SCOPE` kontrolü) | İhsan Kart | `83a9eae` → PR `#43` (`b583b64`) | **Kapandı** (`H6-C01`, `H6-C02` geçti) |
-| Tarayıcı Doğrulaması (`file://`) | `tests/browser_smoke.py`, `hafta06/docs/05-tarayici.md` | Metin Efe Uğur | `5f2770b`, `c1cb0db`, `6b43447`, `98c13a9` | **11/11 geçti** (Windows Edge + Linux Chromium) |
-| GitHub Actions CI ve Kayıt | `.github/workflows/ci.yml`, `hafta06/docs/06-ci.md` | İhsan Kart | `ab4e3cd` → `b583b64`, kapanış commit'i | Koşu `#1–#3` **Başarılı** (Node 22); Node 24 + tarayıcı CI adımı eklendi (koşu bekleniyor) |
-| İnceleme, Teslim ve İzlenebilirlik | `hafta06/docs/07-inceleme.md`, `08-teslim.md`, `09-izlenebilirlik.md` | İhsan Kart | Kapanış commit'i | İnceleme bekliyor |
+| Tarayıcı Doğrulaması (`file://`) | `tests/browser_smoke.py`, `hafta06/docs/05-tarayici.md` | Metin Efe Uğur | `5f2770b`, `c1cb0db`, `6b43447`, `98c13a9` | **11/11 geçti** (Metin Windows Edge + CI Run `#4` Chromium + İhsan incelemesi) |
+| GitHub Actions CI ve Kayıt | `.github/workflows/ci.yml`, `hafta06/docs/06-ci.md` | İhsan Kart | `ab4e3cd` → `b583b64`, PR `#44` | Koşu `#1–#3` (Node 22) ve `#4` (Node 24 + Chromium) **Başarılı** |
+| İnceleme, Teslim ve İzlenebilirlik | `hafta06/docs/07-inceleme.md`, `08-teslim.md`, `09-izlenebilirlik.md` | İhsan Kart | PR `#44` | İnceleme bekliyor |
 
 ---
 
 ## 3. Gerçekleşen Doğrulamaların Özeti
 
 - **Otomatik Node.js testleri (`node --test tests/*.test.cjs` — 40 test):**
-  - `H6-B01` öncesi (`98073d7`): `38/40` geçti, `2` kaldı (`H6-C01`, `H6-C02` — gerçek kusur yakalandı).
-  - `H6-B01` sonrası (`b583b64` / `3f20fdc`): **40/40 geçti, 0 başarısız** (Ramazan macOS Terminal Node `v22.13.1`, İhsan Linux Node `v22.23.5` ve GitHub Actions Run `#1`, `#2`, `#3`).
+  - `H6-B01` öncesi (`98073d7`): `38/40` geçti, `2` kaldı (`H6-C01`, `H6-C02` — gerçek kusur yakalandı; Ramazan macOS, Metin Windows ve Claude Linux ortamlarında doğrulandı).
+  - `H6-B01` sonrası (`b583b64` / `3f20fdc` / `b9184e3`): **40/40 geçti, 0 başarısız** (Ramazan kendi Mac'inde macOS Terminal Node `v22.13.1`, Metin kendi Windows bilgisayarında Node `v24.19.0`, İhsan adına Linux Node `v22.23.5` ve GitHub Actions Run `#1–#4`).
 - **Tarayıcı duman ve kabul testleri (`tests/browser_smoke.py` — 11 senaryo, `file://`):**
   - Metin Windows Edge `159.0.4402.72` (`98073d7`): **11/11 geçti, 0 konsol/sayfa hatası**.
-  - Ramazan ve İhsan Linux Playwright Chromium (`b583b64` / `3f20fdc`): **11/11 geçti, 0 konsol/sayfa hatası** (6 PNG + `summary.json` yerel kanıt üretildi).
+  - Claude'un Linux çalışma alanında (PR `#43` incelemesi sırasında) ve İhsan adına Linux çalışma alanında Playwright Chromium (`b583b64` / `3f20fdc`): **11/11 geçti, 0 konsol/sayfa hatası** (Ramazan kendi Mac'inde yalnız Node testlerini çalıştırdı).
+  - GitHub Actions [Run #4 (51041160986)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51041160986) (`ubuntu-latest`, Playwright Chromium): **Başarılı**.
 
 ---
 
 ## 4. Açık Kalanlar ve Ölçülmemiş Maddeler
 
-- **Node 24 + `browser-smoke` GitHub Actions koşusu:** `.github/workflows/ci.yml` kapanış güncellemesiyle yükseltildi; ortak dala birleştiğinde ilk kez çalışıp `06-ci.md` tablosuna işlenecek (**Henüz çalıştırılmadı**).
-- **`02`, `03`, `04` belge onayları:** Metin'in `02-karar-tablosu.md` tasarım incelemesi ve Ramazan'ın `02–04` son okuma onayı `main` birleştirmesi öncesinde tamamlanacak.
+- **`02–04` belge üst bilgileri (engellemeyen):** Metin `tests/h6-*.cjs` ve `02–04` belgelerini Issue `#42`'de (`13:54` ve `14:02`) **onaylamıştır**; belgelerin kendi metnindeki "Ramazan'ın okuması ve onayı beklenmektedir" / "Metin incelemesi bekliyor" notları isteğe bağlı son temizlikte güncellenebilir.
 - **`NFR-01`, `NFR-02`, `NFR-03`:** Bu haftada da gerçek katılımcı/ölçüm düzeneği kurulmadığı için **Ölçülmedi** durumundadır.
 - **`S-01–S-04`:** Açık paydaş soruları henüz karara bağlanmamıştır; yeni rol yetkisi veya ortak veritabanı kapsam dışındadır.
 - **Kişisel açıklamalar:** Metin ve Ramazan'ın 6. hafta kişisel açıklamaları aşağıya eklenecektir.
