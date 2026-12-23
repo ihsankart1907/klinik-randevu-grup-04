@@ -68,7 +68,21 @@ Kaynak klasördeki (`file:///.../h8/index.html`) çalıştırma da aynı `16/16 
 
 ---
 
-## 4. Sınırlar
+## 4. Metin'in Paketten Elle Denemesi (`H7-B03`)
+
+- **Tarih / Saat:** `23.12.2026 ~21:13` (Türkiye saati, UTC+3)
+- **Denenen dosya:** Ayıklanan paketteki `index.html` (`file://.../h8_out/paket/index.html`, paket SHA-256 `05a62bde1deca0ddd4d61d7d7fe0d3aa6cb6b8991156c592a8854522b47d0d9f`)
+- **Ortam:** Metin'in Windows bilgisayarında kendi tarayıcısı (elle tıklama)
+- **Gözlenen adımlar ve sonuç:**
+  1. Hasta rolünde `09:30` başlangıçta `"Uygun"` görünüyordu; `09:30` seçildi ancak onaylanmadı.
+  2. Onaylanmadan **Doktor** rolüne geçildiğinde `09:30` hâlâ `"Uygun"` görünüyordu (onaysız seçim kayıt oluşturmadı).
+  3. Tekrar **Hasta** rolüne geçilip randevu onaylandı.
+  4. Ardından tekrar **Doktor** rolüne geçildiğinde `09:30` `"Dolu"` olarak göründü.
+- **Not:** Açıklama metninin (`#doctor-slot-help`) görünürlüğü ve Doktor→Hasta dönüşünde yeniden seçim yapılmadan onay düğmesinin pasif kalması bu kısa elle denemede ayrı olarak not edilmemiştir; bu iki ayrıntı Bölüm 3'teki otomatik `H7-B03` paketten tarayıcı testinde (`16/16`) doğrulanmıştır.
+
+---
+
+## 5. Sınırlar
 
 - Bu kayıt Metin'in Windows bilgisayarındaki yerel çalıştırmadır; GitHub Actions CI koşusu değildir.
 - Ayıklanan geçici paket klasörü ve ekran görüntüleri depoya ikili dosya olarak eklenmemiştir.
