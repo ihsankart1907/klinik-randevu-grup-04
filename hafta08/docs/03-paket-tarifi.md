@@ -30,7 +30,7 @@ Arşivde `ZIP_STORED` yöntemi kullanılmakta, dosyalar ada göre sıralanmakta,
 
 ## 4. Eksik dosya denetimi
 
-Uygulama dosyalarından biri eksik olduğunda `verify` komutunun paketi reddetmesi beklenmektedir. Bu denetimin ekip kaydı `05-butunluk-kontrolu.md` adımında yapılacaktır.
+Uygulama dosyalarından biri eksik olduğunda `verify` komutunun paketi reddetmesi beklenmektedir. Bu denetim `H8-P04` (`src/rules.js` eksik kopya) kapsamında yürütülmüş ve [`05-butunluk-kontrolu.md`](05-butunluk-kontrolu.md) belgesinde kaydedilmiştir (**PASS**).
 
 ## 5. Satır sonu uyarısı
 
