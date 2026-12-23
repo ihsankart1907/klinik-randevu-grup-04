@@ -41,7 +41,7 @@
 
 ## 3. Aday Kapsamı ve Kalan H8 Adımları
 
-- **Adaya dahil uygulama dosyaları:** `index.html`, `src/demo-data.js`, `src/repository.js`, `src/rules.js`, `src/ui.js`, `hafta08/config/PAKET_README.md`, `BILINEN_KISITLAR.md`, `LICENSE`.
+- **Adaya dahil paket dosyaları:** `index.html`, `src/demo-data.js`, `src/repository.js`, `src/rules.js`, `src/ui.js`, `LICENSE`, `README.md` (`hafta08/config/PAKET_README.md` kaynağından), `SURUM.json`, `SHA256SUMS.txt`.
 - **Kod ve yetki sınırı:** Bu adımda uygulama kodunda (`index.html`, `src/*`) herhangi bir değişiklik yapılmamıştır; yalnızca `release/h8-surum-adayi` dalı, `PAKET_README.md` ve bu sürüm adayı kaydı oluşturulmuştur.
 - **Henüz yürütülmeyen H8 adımları:** ZIP paketinin oluşturulması, temiz klasörde kurulum/açılış denemesi, SHA-256 doğrulaması, sürüm notu ve `main` PR/etiketleme adımları **Yürütülmedi**.
 - **Ölçülmemiş hedefler:** `NFR-01`, `NFR-02` ve `NFR-03` **Ölçülmedi** durumundadır.

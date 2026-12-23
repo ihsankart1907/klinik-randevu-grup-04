@@ -11,13 +11,13 @@
 
 1. İndirdiğiniz ZIP arşivini bilgisayarınızda yeni ve boş bir klasöre **tamamen çıkarın** (Windows'ta sağ tık → *Tümünü Ayıkla*, macOS'ta çift tık, Linux'ta `unzip`).
 2. **ZIP dosyasının içinden doğrudan çalıştırmayın.** `index.html` dosyasının `src/` klasörüyle aynı dizinde çıkarılmış olması gerekir; aksi hâlde tarayıcı betikleri yükleyemez.
-3. Çıkarılan klasörde şu temel dosyaların bulunduğunu doğrulayın:
+3. Çıkarılan klasörde şu dosyaların bulunduğunu doğrulayın:
    - `index.html`
-   - `src/demo-data.js`
-   - `src/repository.js`
-   - `src/rules.js`
-   - `src/ui.js`
-   - `PAKET_README.md` (bu belge), `BILINEN_KISITLAR.md`, `LICENSE`
+   - `src/` altındaki dört JS dosyası (`src/demo-data.js`, `src/repository.js`, `src/rules.js`, `src/ui.js`)
+   - `LICENSE`
+   - `README.md` (bu belge)
+   - `SURUM.json`
+   - `SHA256SUMS.txt`
 
 ---
 
@@ -45,5 +45,3 @@
 - **Yerel saklama:** Veriler hiçbir sunucuya gönderilmez. Tarayıcı izin verirse değişiklikler yalnızca bu tarayıcının yerel deposunda (`localStorage`, anahtar `ygs-klinik-randevu-demo-v1`) saklanır. Klasörü taşımak, farklı tarayıcı/cihaz kullanmak veya tarayıcı verilerini temizlemek kayıtları erişilemez kılar. Tarayıcı yerel saklamaya izin vermezse uygulama yalnız o oturumun belleğinde çalışır ve sayfa yenilenince başlangıç verisine döner; sayfanın altındaki **Kaydetme** satırı gerçek durumu gösterir.
 - **Tek sekme:** Uygulamayı aynı anda **tek sekmede** kullanın. Sekmeler, tarayıcılar veya cihazlar arasında eşzamanlama ve eşzamanlı çakışma engelleme garantisi yoktur; ikinci bir sekme diğer sekmenin yaptığı kaydı üzerine yazabilir.
 - **Sahte (sentetik) veri:** Ekrandaki tüm hasta adları (`Ece Yılmaz`, `Kaan Demir`), doktorlar (`Doktor Deniz Arı`, `Doktor Selin Kaya`), tarihler (`12–13 Kasım 2030`) ve başlangıç kayıtları (`R001–R007`) eğitim amaçlı **sahte (sentetik)** verilerdir. Gerçek hasta veya kişisel veri girmeyin. Üstteki rol seçici gerçek kimlik doğrulama ya da güvenlik sağlamaz.
-
-Daha ayrıntılı teknik sınırlar için paketteki `BILINEN_KISITLAR.md` dosyasına bakabilirsiniz.
