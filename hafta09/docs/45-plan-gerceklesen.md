@@ -10,7 +10,7 @@ Tarih: 23.12.2026. Çalışma yaklaşık 22.08'de başlamış; bu kaydın yazıl
 | Kontrol aracının depoya eklenmesi | Tamamlanmıştır (Metin) | Başlangıç commit'inde yer almamıştır |
 | Release 0.9.0 ve hotfix 0.9.1 | Tamamlanmıştır (Ramazan) | Yok |
 | Paket ve alıcı kontrolü | Tamamlanmıştır (Ramazan, Metin) | Yok |
-| İncelemeler | Release ve hotfix incelenmiştir | Çakışma çözümü incelemesi açıktır |
+| İncelemeler | Release, hotfix ve çakışma çözümü incelenmiştir | Yok |
 
 İyileştirme: Sonraki çalışmada depo kurulurken gerekli araçlar ilk commit'e eklenmeli, herkesin ortak depoya erişimi baştan doğrulanmalı ve süre tahmini işe başlamadan yazılmalıdır.
 
