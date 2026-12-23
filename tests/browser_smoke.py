@@ -7,7 +7,7 @@ uygulamasını doğrudan file:// protokolüyle gerçek tarayıcıda sınar.
 
 Kullanım:
     python tests/browser_smoke.py
-    python tests/browser_smoke.py --evidence-dir artifacts/h6-browser
+    python tests/browser_smoke.py --app-dir ciktilar/paket --evidence-dir artifacts/h8-browser
 
 Yardım beyanı: yapay zekâ asistanı yardımıyla hazırlandı; Metin okudu ve onayladı.
 
@@ -639,7 +639,13 @@ TESTS: list[tuple[str, Callable[[Browser, Optional[Path]], str]]] = [
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Klinik Randevu H6 tarayıcı duman testleri (T01–T06, B07–B09, ALT02-A/B)."
+        description="Klinik Randevu tarayıcı duman ve kabul testleri (T01–T06, B07–B09, ALT02-A/B, H7-B01–B05)."
+    )
+    parser.add_argument(
+        "--app-dir",
+        type=Path,
+        default=REPO_ROOT,
+        help="index.html dosyasının bulunduğu uygulama dizini (varsayılan: depo kökü).",
     )
     parser.add_argument(
         "--evidence-dir",
@@ -651,7 +657,15 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
 
 
 def main(argv: list[str]) -> int:
+    global INDEX_URL
     args = parse_args(argv)
+    app_dir = args.app_dir.resolve()
+    index_path = app_dir / "index.html"
+    if not index_path.is_file():
+        print(f"ERROR | --app-dir içinde index.html bulunamadı: {index_path}", file=sys.stderr)
+        return 2
+    INDEX_URL = index_path.as_uri()
+
     evidence_dir: Optional[Path] = None
     if args.evidence_dir is not None:
         evidence_dir = args.evidence_dir.resolve()
