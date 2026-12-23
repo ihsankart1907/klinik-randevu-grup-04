@@ -1,0 +1,16 @@
+{
+  "archiveFormat": "ZIP_STORED; sorted names; timestamp 1980-01-01 00:00:00; unix file mode 100644",
+  "packageReadmeSha256": "7ea0c15d2a7e5a7dfcd4b88a4765bdc03b1d31d81d4b75d60bb6e78b50c129c7",
+  "purpose": "YAZ325 H7–H8 Grup 04 ders sürüm adayı",
+  "releaseStatus": "candidate; independent review and acceptance pending",
+  "sourceCommit": "fb3eae762adb7515e88ee093184845f011379754",
+  "sourceFiles": {
+    "LICENSE": "a707c23f3a1f49fce87ce3093fc80d4f8f466b795c893eb5eda043052a32cba6",
+    "index.html": "f0a78b8248b60076c9cf83297283f56c89e3083abe0c9169d5e76970d1e8d0e9",
+    "src/demo-data.js": "c5685d1e6a5d5a49095100e98a2710402911c641182dc6928e2b7d5ded4949ed",
+    "src/repository.js": "e64d95a0d0c897cd39846b9263351fb8a53272a90e24af82148d1e224a148b87",
+    "src/rules.js": "ac90447c937fe286b2a8982ba1b19f4325cef89e85c8d9f816c2bf0acf23f4a5",
+    "src/ui.js": "424566f548c181969bbdb3f0f359061b17003baaf7240c7e8cb33fa0e7bd8170"
+  },
+  "version": "0.3.0-rc.1"
+}
