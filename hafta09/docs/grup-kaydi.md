@@ -19,7 +19,13 @@
 | Yayın kararı | BEKLET; grup (44) |
 | Paket SHA-256, alıcı, sonuç | metin-h9.bundle c67b1baf…2497; Metin; 6/6 (43) |
 | 14 konu tablosu | 46 numaralı belge |
-| Sonraki görev ve sorumlusu | Klavye odağının korunması; sorumlu atanacaktır |
+| Sonraki görev ve sorumlusu | Klavye kullanımında odağın korunması. Sorumlu: İhsan Kart, inceleyen: Metin Efe Uğur. Çıktı: kod düzeltmesi ve test kaydı. Bitiş ölçütü: randevu oluşturma, iptal, iptalden vazgeçme ve tamamlama yalnız klavyeyle yapılırken odak kaybolmamalıdır. |
+
+## Klinik paketinin grup içi denemesi
+
+Metin Efe Uğur, 24.12.2026 tarihinde Windows 11 Pro ve Chrome 159 ile Klinik_Randevu_0.3.0-rc.1.zip paketini (SHA-256 05a62bde…0d9f) yeni bir klasöre çıkarıp denemiştir. Randevu oluşturma, iptal, iptalden vazgeçme ve tamamlama işlemlerinde hata görülmediğini bildirmiştir. İlk denemede yerel kayıt sıfırlanmamıştır. Sayfayı yeniden açınca verinin korunması gözlenmemiştir. Deneyen grup üyesi olduğu için bu kayıt bağımsız alıcı kabulü değildir.
+
+Yapay zekâ kullanımı: Bu kayıt, Metin'in mesajlarından Claude yardımıyla düzenlenmiştir.
 
 Aşağıdaki maddeler grup tarafından işaretlenecektir.
 
