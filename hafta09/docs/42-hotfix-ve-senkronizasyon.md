@@ -25,4 +25,7 @@ hotfix/0.9.1 dalının hem main hem develop geçmişinde bulunduğu ve panel/sur
 
 Sınır: A01 kontrolü yalnız kararlaştırılan cümleyle tam eşitliği denetlemektedir; doğal dili genel olarak doğrulamamaktadır.
 
+## Karşı örnek: iptal edilen kayıt silinmez (FR-03)
+0.3.0-rc.1 paketinde Hasta Ece için R008 (Doktor Deniz Arı, 12 Kasım 2030, 09:30) oluşturulup iptal edilmiştir. Toplam kayıt 5 olarak kalmış, iptal edilen sayısı 1'den 2'ye, bekleyen sayısı 3'ten 2'ye değişmiştir. Sayılar Claude tarafından otomatik tarayıcı denemesiyle ölçülmüştür. Ramazan Berat Koç aynı adımları elle uygulayarak R008'in "İptal edildi" olarak listede kaldığını ve 09:30'un yeniden "Uygun" olduğunu gözlemlemiştir.
+
 Yapay zekâ kullanımı: Komut dosyası ve bu kayıt Claude yardımıyla hazırlanmış, komutlar Ramazan Berat Koç'un bilgisayarında çalıştırılmıştır. Uzak depodaki sonuçlar ayrıca Claude tarafından kontrol edilmiştir.
