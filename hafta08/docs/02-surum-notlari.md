@@ -38,7 +38,7 @@
 
 - **Yerel saklama:** Veriler sunucuya gönderilmez; tarayıcı izin verirse yalnız bu tarayıcının yerel deposunda (`localStorage`) saklanır. Klasör taşınırsa veya tarayıcı verisi silinirse kayıtlar erişilemez olur; yerel saklama kapalıysa değişiklikler yalnız oturum belleğinde tutulur ve yenilemede kaybolur.
 - **Tek sekme:** Uygulamayı aynı anda tek sekmede kullanın; sekmeler, tarayıcılar ve cihazlar arasında eşzamanlama veya çakışma önleme garantisi yoktur.
-- **Sahte (sentetik) veri ve simülasyon rolleri:** Tüm kişi, doktor, tarih (`12–13 Kasım 2030`) ve kayıtlar (`R001–R07`) sentetiktir. Gerçek hasta verisi girmeyin; rol seçici gerçek kimlik doğrulama sağlamaz.
+- **Sahte (sentetik) veri ve simülasyon rolleri:** Tüm kişi, doktor, tarih (`12–13 Kasım 2030`) ve kayıtlar (`R001–R007`) sentetiktir. Gerçek hasta verisi girmeyin; rol seçici gerçek kimlik doğrulama sağlamaz.
 - **Kalite ve erişilebilirlik sınırları:** `NFR-01` (4 gerçek katılımcı) ve `NFR-02` (ekran kaydıyla yanıt süresi) **Ölçülmedi**. `NFR-03` otomatik Chromium klavye denemesinde ([`nfr-03-klavye.md`](nfr-03-klavye.md)) 4 işlem tamamlanmış ancak yeniden çizim sonrası odak `body` öğesine düştüğü için görünür odak ölçütü **sağlanmamıştır** (açık iş); onay penceresi ve ekran okuyucu sınanmamıştır.
 - **Yayın ve tatbikat sınırı:** Bu bir ders sürüm adayıdır; GitHub Release, etiket veya dijital imza oluşturulmamıştır. Geri dönüş planı ([`07-geri-donus.md`](07-geri-donus.md)) hazırdır ancak tatbikat uygulanmamıştır.
 
@@ -46,5 +46,5 @@
 
 ## 5. Kabul durumu
 
-- **Tamamlanan teknik kontroller:** Tekrarlanabilir üretim (`H8-P01`, Linux + Windows + İhsan Linux birebir `05a62bde...`), paket bütünlüğü/bozulma denemeleri (`H8-P02–H8-P08` 8/8 PASS, [`05-butunluk-kontrolu.md`](05-butunluk-kontrolu.md)), `40/40` Node testi, kaynakta ve ayıklanan pakette `16/16` tarayıcı testi ([`06-paketten-test.md`](06-paketten-test.md), Metin'in paketten elle `H7-B03` denemesi dahil).
-- **Bekleyen kapılar:** Teknik test başarısı, alıcının gerçek kabul kararıyla aynı değildir. Gerçek alıcı cihazında erişim ve kabul değerlendirmesi, `main` birleştirmesi / CI koşusu ve nihai yayın onayı **beklemektedir**. Tüm kapılar ve boş alıcı formu [`09-kabul-ve-teslim.md`](09-kabul-ve-teslim.md) dosyasındadır.
+- **Tamamlanan teknik kontroller ve `main` birleştirmesi:** Tekrarlanabilir üretim (`H8-P01`, Linux + Windows + İhsan Linux birebir `05a62bde...`), paket bütünlüğü/bozulma denemeleri (`H8-P02–H8-P08` 8/8 PASS, [`05-butunluk-kontrolu.md`](05-butunluk-kontrolu.md)), `40/40` Node testi, kaynakta ve ayıklanan pakette `16/16` tarayıcı testi ([`06-paketten-test.md`](06-paketten-test.md), Metin'in paketten elle `H7-B03` denemesi dahil), bağımsız ekip incelemeleri ([PR #56](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/pull/56) → `main` `bba3300`) ve yeşil `main` CI ([Run #24 (`51410096210`)](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/actions/runs/51410096210)).
+- **Bekleyen kapılar:** Teknik test başarısı ve `main` birleştirmesi, alıcının gerçek kabul kararıyla aynı değildir. Gerçek alıcı cihazında erişim ve kabul değerlendirmesi ile nihai yayın onayı **beklemektedir**. Tüm kapılar ve boş alıcı formu [`09-kabul-ve-teslim.md`](09-kabul-ve-teslim.md) dosyasındadır.
