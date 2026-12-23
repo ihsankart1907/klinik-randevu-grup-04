@@ -32,7 +32,7 @@
 | [`41-release-ve-surum-kaydi.md`](41-release-ve-surum-kaydi.md) | `release/0.9.0`, `main` birleşimi (`85a5a3d`), `v0.9.0` açıklamalı etiketi, `develop` geri taşıması (`0e1ade1`) ve açık `iptal_notu` riski |
 | [`42-hotfix-ve-senkronizasyon.md`](42-hotfix-ve-senkronizasyon.md) | `hotfix/0.9.1` (`fa34926`), `v0.9.0` (`5/6 FAIL`) → `v0.9.1` (`6/6 PASS`) anlam kontrolü, `main` (`135d14c`) ve `develop` (`e22387f`) eşitlemesi |
 | [`43-git-kanit-ve-izlenebilirlik.md`](43-git-kanit-ve-izlenebilirlik.md) | `metin-h9.bundle` (`8707` bayt, SHA-256 `c67b1baf...`) alıcı doğrulaması, katkı izi, çakışma kanıtı (`0/5 FAIL` → `5/5 PASS`) ve laboratuvar ayrımı |
-| [`44-surum-kalite-karari.md`](44-surum-kalite-karari.md) | Klinik `0.3.0-rc.1` için önerilen **BEKLET** kalite kararı ve kalite kapıları |
+| [`44-surum-kalite-karari.md`](44-surum-kalite-karari.md) | Klinik `0.3.0-rc.1` için kabul edilen **BEKLET** kalite kararı ve kalite kapıları |
 | [`45-plan-gerceklesen.md`](45-plan-gerceklesen.md) | Plan–gerçekleşen karşılaştırması, yaklaşık takvim süresi (~54 dk; kişi-saat ölçülmedi) ve iyileştirme notları |
 | [`46-konu-kapsam-tablosu.md`](46-konu-kapsam-tablosu.md) | 14 konu kapsam tablosu ve devredilen açık iş (`NFR-03` klavye odak sorunu) |
 | [`teslim.md`](teslim.md) | Bu 9. hafta teslim kaydı |
@@ -47,7 +47,7 @@
   - `metin-h9.bundle` (`8707` bayt, SHA-256 `c67b1baf08afe65030408f0347cca3ec3e0783bbea33b2fe5f13024646a92497`) Metin Efe Uğur tarafından Windows ortamında doğrulandı (`git bundle verify` çıkış `0`, 14 referans, `6/6 PASS`).
 - **Klinik deposu (`klinik-randevu-grup-04` — `0.3.0-rc.1`):**
   - Teknik kontroller geçti: Node **40/40**, tarayıcı **16/16**, paket kontrolü **8/8**, dağıtım ZIP SHA-256 `05a62bde1deca0ddd4d61d7d7fe0d3aa6cb6b8991156c592a8854522b47d0d9f`, GitHub Actions CI yeşil.
-  - **Önerilen yayın kararı (`44-surum-kalite-karari.md`): BEKLET.** `NFR-01` ve `NFR-02` **Ölçülmedi**, `NFR-03` klavye odak ölçütü **Kaldı** (`hafta08/docs/nfr-03-klavye.md` — açık iş olarak devredildi), gerçek alıcı kabulü **Bekliyor**. Panel sonucu klinik uygulamanın kabulü yerine geçmez.
+  - **Grupça kabul edilen yayın kararı (`44-surum-kalite-karari.md`): BEKLET.** `NFR-01` ve `NFR-02` **Ölçülmedi**, `NFR-03` klavye odak ölçütü **Kaldı** (`hafta08/docs/nfr-03-klavye.md` — açık iş olarak devredildi), gerçek alıcı kabulü **Bekliyor**. Panel sonucu klinik uygulamanın kabulü yerine geçmez.
 
 ---
 
@@ -56,6 +56,6 @@
 | İnceleme Kapsamı | İnceleyen | Durum | Bağlantı / Kayıt |
 |---|---|---|---|
 | Release (`41`) ve Hotfix (`42`) kayıtları, etiketler ve panel doğrulaması | Metin Efe Uğur | **Tamamlandı** (`23.12.2026`, `"İnceledim, uygun"`, engelleyici bulgu yok) | [`43-git-kanit-ve-izlenebilirlik.md`](43-git-kanit-ve-izlenebilirlik.md) · [`44-surum-kalite-karari.md`](44-surum-kalite-karari.md) |
-| Çakışma çözümü (`03b1cdf`) incelemesi | Ramazan Berat Koç | **Bekliyor** | [`43-git-kanit-ve-izlenebilirlik.md`](43-git-kanit-ve-izlenebilirlik.md) · [klinik-panel-grup-04/commit/03b1cdf](https://github.com/metinefeugur7-wq/klinik-panel-grup-04/commit/03b1cdf208205611a7848b3b902b85c23f2186cb) |
+| Çakışma çözümü (`03b1cdf`) incelemesi | Ramazan Berat Koç | **Tamamlandı** (`23.12.2026`, uygun) | [`43-git-kanit-ve-izlenebilirlik.md`](43-git-kanit-ve-izlenebilirlik.md) · [klinik-panel-grup-04/commit/03b1cdf](https://github.com/metinefeugur7-wq/klinik-panel-grup-04/commit/03b1cdf208205611a7848b3b902b85c23f2186cb) |
 | 9. hafta teslim PR'ı (`docs/h9-gitflow-teslim` → `main`) | Bağımsız ekip üyesi *(İhsan hariç)* | **Açık / onay bekliyor** *(onay gelmeden birleştirilmeyecek)* | [klinik-randevu-grup-04/pulls](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/pulls) |
 | Önceki H8 kapanış incelemeleri (referans) | Metin Efe Uğur & Ramazan Berat Koç | **Tamamlandı** | [PR #56](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/pull/56) · [PR #57](https://github.com/metinefeugur7-wq/klinik-randevu-grup-04/pull/57) |

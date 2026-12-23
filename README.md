@@ -3,6 +3,7 @@
 **Yazılım Geliştirme Süreçleri · Birleşik 1–2. hafta · Sürüm 0.1**
 
 - [Klinik Randevu | 9. hafta teslimi](hafta09/docs/teslim.md)
+- Haftalık çalışmalar: [1–2](docs/) · [3](hafta-03/) · [4](hafta04/) · [5](hafta05/) · [6](hafta06/) · [7](hafta07/) · [8](hafta08/) · [9](hafta09/)
 
 Bu paket, gereksinim analizi ve ekip çalışma sürecini uygulamak için hazırlanmış küçük bir eğitim prototipidir. Öğrenciler önce çalışan davranışı inceler; ardından paydaş sorularını, kapsamı, gereksinimleri, kabul koşullarını ve görev kartlarını kendileri yazar. Başlangıç haftalarında C# veya Java kurulumu gerekmez.
 
